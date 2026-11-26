@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>무료 사주 · 생일만 넣으면 봐 드려요 | 사주는 거들 뿐</title>
+<meta name="description" content="생일만 넣으면 당신이 어떤 사람인지, 내년엔 언제 밀고 언제 쉬어야 하는지 쉬운 말로 봐 드려요. 무료 · 가입 없음.">
+<meta property="og:title" content="무료 사주 · 생일만 넣으면 봐 드려요 | 사주는 거들 뿐">
+<meta property="og:description" content="생일만 넣으면 쉬운 말로 봐 드려요. 무료 · 가입 없음.">
+<meta property="og:image" content="https://stjandljh1-creator.github.io/saju-geodeul/title.png">
+<meta property="og:url" content="https://stjandljh1-creator.github.io/saju-geodeul/">
+<link rel="canonical" href="https://stjandljh1-creator.github.io/saju-geodeul/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper:#F4EDE0; --paper-2:#FBF7EF; --ink:#1E1E1E; --ink-2:#3B3B3B; --muted:#6B6358;
+    --navy:#2B3A55; --gold:#9A7631; --gold-soft:#E9DCC0; --seal:#B23A28; --line:#DCCFB6;
+    --good:#2F5D50; --good-soft:#E3EEE8; --care:#8A4B2A; --care-soft:#F6E7DC;
+  }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:"Noto Sans KR",system-ui,sans-serif; line-height:1.75; font-size:17px; }
+  .hero { display:block; width:100%; height:auto; max-width:960px; margin:0 auto; }
+  body, p, h1, h2, div, label, b { word-break:keep-all; overflow-wrap:break-word; }
+  .wrap { max-width:640px; margin:0 auto; padding:8px 16px 48px; }
+  h1, h2, .serif { font-family:"Noto Serif KR",serif; }
+  h1 { font-size:26px; line-height:1.4; margin:18px 0 6px; letter-spacing:-.01em; }
+  .lead { color:var(--ink-2); margin:0 0 20px; }
+  .card { background:var(--paper-2); border:1px solid var(--line); border-radius:18px; padding:20px 18px; box-shadow:0 1px 0 rgba(0,0,0,.03); }
+  fieldset { border:0; margin:0 0 18px; padding:0; }
+  legend { font-weight:700; margin-bottom:8px; font-size:16px; }
+  .row { display:flex; gap:8px; }
+  select, input[type=time] { font:inherit; font-size:17px; color:var(--ink); background:#fff; border:1px solid #C9BBA0; border-radius:12px; padding:11px 10px; min-height:48px; width:100%; }
+  select:focus-visible, input:focus-visible, button:focus-visible, a:focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
+  .seg { display:flex; border:1px solid #C9BBA0; border-radius:12px; overflow:hidden; background:#fff; }
+  .seg label { flex:1; text-align:center; padding:11px 0; cursor:pointer; min-height:48px; font-weight:500; }
+  .seg input { position:absolute; opacity:0; pointer-events:none; }
+  .seg input:checked + span { color:#fff; }
+  .seg label:has(input:checked) { background:var(--navy); color:#fff; }
+  .check { display:flex; align-items:center; gap:8px; margin-top:10px; font-size:16px; cursor:pointer; }
+  .check input { width:22px; height:22px; accent-color:var(--navy); }
+  .hint { font-size:14px; color:var(--muted); margin:6px 0 0; }
+  .go { display:block; width:100%; margin-top:6px; padding:16px; font:inherit; font-size:19px; font-weight:700; color:#fff; background:var(--ink); border:0; border-radius:14px; cursor:pointer; min-height:56px; letter-spacing:.02em; }
+  .go:hover { background:#000; }
+  .go:active { transform:translateY(1px); }
+  .err { color:var(--seal); font-size:15px; margin:10px 0 0; min-height:1em; }
+  .safe { font-size:14px; color:var(--muted); margin:14px 0 0; text-align:center; }
+
+  #result[hidden] { display:none; }
+  #result { margin-top:24px; }
+  .who { font-size:15px; color:var(--muted); margin:0 0 10px; }
+  .head { background:var(--ink); color:#F7F1E4; border-radius:18px; padding:20px 18px; font-family:"Noto Serif KR",serif; font-size:21px; line-height:1.6; font-weight:700; position:relative; }
+  .head { border-top:4px solid var(--seal); }
+  .sec { margin-top:26px; }
+  .sec h2 { font-size:20px; margin:0 0 10px; padding-bottom:6px; border-bottom:2px solid var(--gold-soft); }
+  .sec p { margin:0 0 12px; }
+  .when { border-radius:14px; padding:14px 16px; margin:0 0 10px; }
+  .when b { display:block; font-size:16px; margin-bottom:2px; }
+  .when.good { background:var(--good-soft); border-left:5px solid var(--good); }
+  .when.good b { color:var(--good); }
+  .when.care { background:var(--care-soft); border-left:5px solid var(--care); }
+  .when.care b { color:var(--care); }
+  .kv { display:grid; gap:10px; }
+  .kv div { background:var(--paper-2); border:1px solid var(--line); border-radius:14px; padding:14px 16px; }
+  .kv strong { color:var(--navy); margin-right:4px; }
+  .end { margin-top:28px; text-align:center; }
+  .end p { margin:0 0 8px; color:var(--ink-2); }
+  .motto { font-family:"Noto Serif KR",serif; font-size:22px; font-weight:700; margin:18px 0 20px !important; color:var(--ink) !important; }
+  .btns { display:grid; gap:10px; }
+  .btn2 { display:block; padding:14px; border-radius:14px; text-align:center; font-weight:700; text-decoration:none; font-size:17px; min-height:52px; cursor:pointer; font-family:inherit; }
+  .btn2.line { background:transparent; border:1.5px solid var(--ink); color:var(--ink); }
+  .btn2.fill { background:var(--navy); border:0; color:#fff; }
+  footer { margin-top:36px; padding-top:14px; border-top:1px solid var(--line); font-size:13px; color:var(--muted); text-align:center; }
+  footer p { margin:0 0 4px; }
+  @media (min-width:900px) {
+    body { font-size:18px; }
+    h1 { font-size:30px; }
+    .card { padding:26px 26px; }
+    .head { font-size:23px; padding:24px 26px; }
+    .btns { grid-template-columns:1fr 1fr; }
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    #result.show { animation:rise .5s ease-out; }
+    @keyframes rise { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+  }
+
+  /* 디자인 손봄 (CSS만) */
+  .check[hidden] { display:none; }
+  fieldset:has(#tu:checked) input[type=time] { opacity:.45; }
+  select { appearance:none; -webkit-appearance:none; padding-right:30px; background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%233B3B3B' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") no-repeat right 11px center; }
+  .seg label:has(input:checked) { background:var(--ink); }
+  .go { background:var(--seal); box-shadow:0 4px 0 #7E2A1C; }
+  .go:hover { background:#9E3322; }
+  .go:active { transform:translateY(2px); box-shadow:0 2px 0 #7E2A1C; }
+  .head { border:2px solid var(--gold); border-top:4px solid var(--seal); box-shadow:0 6px 18px rgba(30,30,30,.12); }
+  .sec h2 { display:flex; align-items:center; gap:8px; }
+  .sec h2::before { content:""; width:6px; height:20px; border-radius:2px; background:var(--seal); flex:none; }
+  .kv strong { display:block; margin:0 0 2px; font-size:15px; }
+  body:has(#result:not([hidden])) footer p:first-child { display:none; }
+  @media (min-width:900px) { .kv { grid-template-columns:1fr 1fr; } }
+</style>
+</head>
+<body>
+<img class="hero" src="title.png" width="966" height="385" alt="광화문과 산을 수묵으로 그린 그림 위에 '사주는 거들 뿐, 결정은 내가.' 글씨 (AI로 만든 그림)">
+<main class="wrap">
+  <h1>생일만 넣으면,<br>당신 사주를 봐 드려요</h1>
+  <p class="lead">어떤 사람인지, 내년엔 언제 밀고 언제 쉬어야 하는지 쉬운 말로 봐 드려요. 무료 · 가입 없음.</p>
+
+  <form id="f" class="card" novalidate>
+    <fieldset>
+      <legend>태어난 날</legend>
+      <div class="seg" role="radiogroup" aria-label="양력 음력">
+        <label><input type="radio" name="cal" value="solar" checked><span>양력</span></label>
+        <label><input type="radio" name="cal" value="lunar"><span>음력</span></label>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <select id="y" aria-label="태어난 해"></select>
+        <select id="m" aria-label="태어난 달"></select>
+        <select id="d" aria-label="태어난 날"></select>
+      </div>
+      <label class="check" id="leapWrap" hidden><input type="checkbox" id="leap"> 윤달이에요</label>
+    </fieldset>
+    <fieldset>
+      <legend>태어난 시간</legend>
+      <input type="time" id="t" aria-label="태어난 시간">
+      <label class="check"><input type="checkbox" id="tu" checked> 몰라요</label>
+      <p class="hint">몰라도 볼 수 있어요. 알면 한 문단이 더 붙어요.</p>
+    </fieldset>
+    <button class="go" type="submit">내 사주 보기</button>
+    <p class="err" id="err" role="alert"></p>
+    <p class="safe">넣은 생일은 이 화면 안에서만 쓰이고, 어디에도 보내거나 저장하지 않아요.</p>
+  </form>
+
+  <section id="result" hidden aria-live="polite"></section>
+
+  <footer>
+    <p>사주는 거들 뿐, 결정은 내가.</p>
+    <p>맨 위 그림은 AI로 만든 그림이에요.</p>
+  </footer>
+</main>
+
+<script src="core.js"></script>
+<script src="reading.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var y = $("y"), m = $("m"), d = $("d"), t = $("t"), tu = $("tu");
+  function opt(sel, from, to, unit, pick) {
+    sel.innerHTML = "";
+    for (var i = from; i <= to; i++) {
+      var o = document.createElement("option");
+      o.value = i; o.textContent = i + unit;
+      if (i === pick) o.selected = true;
+      sel.appendChild(o);
+    }
+  }
+  opt(y, 1930, new Date().getFullYear(), "년", 1990);
+  opt(m, 1, 12, "월", 1);
+  opt(d, 1, 31, "일", 1);
+  function cal() { return document.querySelector("input[name=cal]:checked").value; }
+  document.querySelectorAll("input[name=cal]").forEach(function (r) {
+    r.addEventListener("change", function () { $("leapWrap").hidden = cal() !== "lunar"; if (cal() !== "lunar") $("leap").checked = false; });
+  });
+  t.addEventListener("input", function () { if (t.value) tu.checked = false; });
+  tu.addEventListener("change", function () { if (tu.checked) t.value = ""; });
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  $("f").addEventListener("submit", function (e) {
+    e.preventDefault();
+    $("err").textContent = "";
+    var Y = +y.value, M = +m.value, D = +d.value;
+    if (cal() === "solar") {
+      var chk = new Date(Y, M - 1, D);
+      if (chk.getMonth() !== M - 1) { $("err").textContent = M + "월엔 " + D + "일이 없어요. 날짜를 다시 골라 주세요."; return; }
+    }
+    var unknown = tu.checked || !t.value;
+    var hh = 0, mm = 0;
+    if (!unknown) { var p = t.value.split(":"); hh = +p[0]; mm = +p[1]; }
+    var out;
+    try {
+      out = window.GeodeulReading.build(window.GeodeulCore, window.Solar, {
+        year: Y, month: M, day: D, calendar: cal(), isLeapMonth: $("leap").checked,
+        timeUnknown: unknown, hour: hh, minute: mm, city: "seoul"
+      });
+    } catch (err) {
+      $("err").textContent = "이 날짜로는 볼 수 없어요. 음력이면 그 달에 그날이 있는지, 윤달인지 한 번 더 봐 주세요.";
+      return;
+    }
+    var who = Y + "년 " + (cal() === "lunar" ? "음력 " + ($("leap").checked ? "윤" : "") : "") + M + "월 " + D + "일" + (unknown ? "" : " " + t.value) + "에 태어난 분";
+    var h = "";
+    h += '<p class="who">' + esc(who) + "의 사주를 봐 드릴게요.</p>";
+    h += '<div class="head">' + esc(out.head) + "</div>";
+    h += '<div class="sec"><h2>당신은 이런 사람</h2>' + out.paras.map(function (x) { return "<p>" + esc(x) + "</p>"; }).join("") + "</div>";
+    h += '<div class="sec"><h2>' + out.year + "년 흐름</h2><p>" + esc(out.yearLine) + "</p>";
+    out.good.forEach(function (g) { h += '<div class="when good"><b>좋은 때 · ' + esc(g.when) + "</b>" + esc(g.txt) + "</div>"; });
+    out.bad.forEach(function (g) { h += '<div class="when care"><b>조심할 때 · ' + esc(g.when) + "</b>" + esc(g.txt) + "</div>"; });
+    h += "</div>";
+    h += '<div class="sec"><h2>돈 · 사람</h2><div class="kv"><div><strong>돈·일</strong>' + esc(out.money) + "</div><div><strong>사람</strong>" + esc(out.people) + "</div></div></div>";
+    h += '<div class="end"><p>조심할 달이 오면 이 화면을 한 번 더 열어 보세요. 그 달 한 줄만 기억해도 충분해요.</p>';
+    h += "<p>곁에 같은 날 태어난 사람이 있다면 이 화면을 살짝 보내 주세요.</p>";
+    h += '<p class="motto">사주는 거들 뿐, 결정은 내가.</p>';
+    h += '<div class="btns"><button type="button" class="btn2 line" id="again">다른 생일 보기</button>';
+    h += '<a class="btn2 fill" href="https://blog.naver.com/saju-geodeul">블로그에서 더 보기</a></div></div>';
+    var res = $("result");
+    res.innerHTML = h; res.hidden = false;
+    res.classList.remove("show"); void res.offsetWidth; res.classList.add("show");
+    res.scrollIntoView({ behavior: "smooth", block: "start" });
+    $("again").addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); y.focus(); });
+  });
+})();
+</script>
+</body>
+</html>
