@@ -121,4 +121,6 @@ footer a{color:#6B6358;text-underline-offset:3px}
 @media (max-width:899px){.gd-tabs{position:static}}
 html{scroll-padding-top:84px}
 @media (max-width:899px){html{scroll-padding-top:12px}}
+.gd-board #sgm-today .gd-title{color:var(--ink)!important;margin:20px 0 4px}
+.gd-board #sgm-today .sgt-lead{color:var(--ink-2);font-size:17px;line-height:1.75;margin:0 0 18px}
 
