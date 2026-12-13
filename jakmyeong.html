@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이름짓기 · 무료 작명 | 사주는 거들 뿐</title>
+<meta name="description" content="성과 생일만 넣어도 사주에 어울리는 이름 다섯 개를 쉬운 말과 함께 골라 드려요. 몇 번을 다시 봐도 무료, 가입 없음.">
+<meta property="og:title" content="이름짓기 · 무료 작명 | 사주는 거들 뿐">
+<meta property="og:description" content="성과 생일만 넣어도 이름 다섯 개, 몇 번을 다시 봐도 무료예요.">
+<meta property="og:image" content="https://stjandljh1-creator.github.io/saju-geodeul/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://stjandljh1-creator.github.io/saju-geodeul/jakmyeong.html">
+<link rel="canonical" href="https://stjandljh1-creator.github.io/saju-geodeul/jakmyeong.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper:#F4EDE0; --paper-2:#FBF7EF; --ink:#1E1E1E; --ink-2:#3B3B3B; --muted:#6B6358;
+    --navy:#2B3A55; --gold:#9A7631; --gold-soft:#E9DCC0; --seal:#B23A28; --line:#DCCFB6;
+    --good:#2F5D50; --good-soft:#E3EEE8; --care:#8A4B2A; --care-soft:#F6E7DC;
+  }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:"Noto Sans KR",system-ui,sans-serif; line-height:1.75; font-size:17px; }
+  .hero { display:block; width:100%; height:auto; max-width:960px; margin:0 auto; }
+  body, p, h1, h2, div, label, b { word-break:keep-all; overflow-wrap:break-word; }
+  .wrap { max-width:640px; margin:0 auto; padding:8px 16px 48px; }
+  h1, h2, .serif { font-family:"Noto Serif KR",serif; }
+  h1 { font-size:26px; line-height:1.4; margin:18px 0 6px; letter-spacing:-.01em; }
+  .lead { color:var(--ink-2); margin:0 0 20px; }
+  .card { background:var(--paper-2); border:1px solid var(--line); border-radius:18px; padding:20px 18px; box-shadow:0 1px 0 rgba(0,0,0,.03); }
+  fieldset { border:0; margin:0 0 18px; padding:0; }
+  legend { font-weight:700; margin-bottom:8px; font-size:16px; }
+  .row { display:flex; gap:8px; }
+  select, input[type=time] { font:inherit; font-size:17px; color:var(--ink); background:#fff; border:1px solid #C9BBA0; border-radius:12px; padding:11px 10px; min-height:48px; width:100%; }
+  select:focus-visible, input:focus-visible, button:focus-visible, a:focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
+  .seg { display:flex; border:1px solid #C9BBA0; border-radius:12px; overflow:hidden; background:#fff; }
+  .seg label { flex:1; text-align:center; padding:11px 0; cursor:pointer; min-height:48px; font-weight:500; }
+  .seg input { position:absolute; opacity:0; pointer-events:none; }
+  .seg input:checked + span { color:#fff; }
+  .seg label:has(input:checked) { background:var(--navy); color:#fff; }
+  .check { display:flex; align-items:center; gap:8px; margin-top:10px; font-size:16px; cursor:pointer; }
+  .check input { width:22px; height:22px; accent-color:var(--navy); }
+  .hint { font-size:14px; color:var(--muted); margin:6px 0 0; }
+  .go { display:block; width:100%; margin-top:6px; padding:16px; font:inherit; font-size:19px; font-weight:700; color:#fff; background:var(--ink); border:0; border-radius:14px; cursor:pointer; min-height:56px; letter-spacing:.02em; }
+  .go:hover { background:#000; }
+  .go:active { transform:translateY(1px); }
+  .err { color:var(--seal); font-size:15px; margin:10px 0 0; min-height:1em; }
+  .safe { font-size:14px; color:var(--muted); margin:14px 0 0; text-align:center; }
+
+  #result[hidden] { display:none; }
+  #result { margin-top:24px; }
+  .who { font-size:15px; color:var(--muted); margin:0 0 10px; }
+  .head { background:var(--ink); color:#F7F1E4; border-radius:18px; padding:20px 18px; font-family:"Noto Serif KR",serif; font-size:21px; line-height:1.6; font-weight:700; position:relative; }
+  .head { border-top:4px solid var(--seal); }
+  .sec { margin-top:26px; }
+  .sec h2 { font-size:20px; margin:0 0 10px; padding-bottom:6px; border-bottom:2px solid var(--gold-soft); }
+  .sec p { margin:0 0 12px; }
+  .when { border-radius:14px; padding:14px 16px; margin:0 0 10px; }
+  .when b { display:block; font-size:16px; margin-bottom:2px; }
+  .when.good { background:var(--good-soft); border-left:5px solid var(--good); }
+  .when.good b { color:var(--good); }
+  .when.care { background:var(--care-soft); border-left:5px solid var(--care); }
+  .when.care b { color:var(--care); }
+  .kv { display:grid; gap:10px; }
+  .kv div { background:var(--paper-2); border:1px solid var(--line); border-radius:14px; padding:14px 16px; }
+  .kv strong { color:var(--navy); margin-right:4px; }
+  .end { margin-top:28px; text-align:center; }
+  .end p { margin:0 0 8px; color:var(--ink-2); }
+  .motto { font-family:"Noto Serif KR",serif; font-size:22px; font-weight:700; margin:18px 0 20px !important; color:var(--ink) !important; }
+  .btns { display:grid; gap:10px; }
+  .btn2 { display:block; padding:14px; border-radius:14px; text-align:center; font-weight:700; text-decoration:none; font-size:17px; min-height:52px; cursor:pointer; font-family:inherit; }
+  .btn2.line { background:transparent; border:1.5px solid var(--ink); color:var(--ink); }
+  .btn2.fill { background:var(--navy); border:0; color:#fff; }
+  footer { margin-top:36px; padding-top:14px; border-top:1px solid var(--line); font-size:13px; color:var(--muted); text-align:center; }
+  footer p { margin:0 0 4px; }
+  @media (min-width:900px) {
+    body { font-size:18px; }
+    h1 { font-size:30px; }
+    .card { padding:26px 26px; }
+    .head { font-size:23px; padding:24px 26px; }
+    .btns { grid-template-columns:1fr 1fr; }
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    #result.show { animation:rise .5s ease-out; }
+    @keyframes rise { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+  }
+
+  /* 디자인 손봄 (CSS만) */
+  .check[hidden] { display:none; }
+  fieldset:has(#tu:checked) input[type=time] { opacity:.45; }
+  select { appearance:none; -webkit-appearance:none; padding-right:30px; background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%233B3B3B' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") no-repeat right 11px center; }
+  .seg label:has(input:checked) { background:var(--ink); }
+  .go { background:var(--seal); box-shadow:0 4px 0 #7E2A1C; }
+  .go:hover { background:#9E3322; }
+  .go:active { transform:translateY(2px); box-shadow:0 2px 0 #7E2A1C; }
+  .head { border:2px solid var(--gold); border-top:4px solid var(--seal); box-shadow:0 6px 18px rgba(30,30,30,.12); }
+  .sec h2 { display:flex; align-items:center; gap:8px; }
+  .sec h2::before { content:""; width:6px; height:20px; border-radius:2px; background:var(--seal); flex:none; }
+  .kv strong { display:block; margin:0 0 2px; font-size:15px; }
+  body:has(#result:not([hidden])) footer p:first-child { display:none; }
+  @media (min-width:900px) { .kv { grid-template-columns:1fr 1fr; } }
+</style>
+<style>
+/* 탭 머리줄 */
+.gd-tabs{position:sticky;top:0;z-index:20;background:var(--paper);padding:10px 0 8px;margin:0 -16px;padding-left:16px;padding-right:16px;border-bottom:1px solid var(--line)}
+.gd-tabs ul{list-style:none;margin:0;padding:4px;display:grid;grid-template-columns:1.3fr 1fr .78fr .78fr 1.3fr;gap:3px;background:#E8DDC8;border-radius:14px}
+.gd-tabs a{display:flex;align-items:center;justify-content:center;min-height:46px;padding:4px 2px;border-radius:10px;text-decoration:none;color:var(--ink-2);font-weight:700;font-size:15px;line-height:1.25;text-align:center;letter-spacing:-.03em;white-space:nowrap}
+.gd-tabs a:hover{background:rgba(255,255,255,.55)}
+.gd-tabs a[aria-current=page]{background:var(--ink);color:#F7F1E4;box-shadow:0 2px 0 var(--seal)}
+.gd-tabs a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.gd-title{font-family:"Noto Serif KR",serif;font-size:26px;line-height:1.4;margin:20px 0 4px}
+.gd-lead{color:var(--ink-2);margin:0 0 16px}
+footer a{color:#6B6358;text-underline-offset:3px}
+
+@media (max-width:400px){.gd-tabs a{font-size:14px;letter-spacing:-.04em}}@media (max-width:340px){.gd-tabs ul{grid-template-columns:repeat(3,1fr)}}@media (min-width:900px){.gd-tabs ul{grid-template-columns:repeat(5,minmax(0,1fr))}.gd-tabs a{font-size:16px;min-height:50px}}
+</style>
+<style>
+/* 이름 짓기 쪽만 */
+.gd-tabs ul{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (min-width:900px){.gd-tabs ul{grid-template-columns:repeat(6,minmax(0,1fr))}}
+input[type=text]{font:inherit;font-size:17px;color:var(--ink);background:#fff;border:1px solid #C9BBA0;border-radius:12px;padding:11px 12px;min-height:48px;width:100%}
+.feel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.feel label{display:flex;align-items:center;justify-content:center;min-height:48px;border:1px solid #C9BBA0;border-radius:12px;background:#fff;cursor:pointer;font-weight:500}
+.feel input{position:absolute;opacity:0;pointer-events:none}
+.feel label:has(input:checked){background:var(--ink);color:#fff}
+.names{display:grid;gap:12px;margin-top:14px}
+.nm{background:var(--paper-2);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.nm .big{font-family:"Noto Serif KR",serif;font-size:28px;font-weight:700;letter-spacing:.06em;margin:0}
+.nm .why{margin:6px 0 0;color:var(--ink-2)}
+.nm .tag{display:inline-block;font-size:14px;color:var(--good);background:var(--good-soft);border-radius:8px;padding:2px 8px;margin:8px 6px 0 0}
+details.more{margin-top:18px;background:var(--paper-2);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+details.more summary{cursor:pointer;font-weight:700;min-height:32px}
+details.more p{margin:8px 0 0;font-size:16px}
+</style>
+<script>if(/[?&]t=gil\b/.test(location.search))document.documentElement.className+=" gil";</script>
+<style>
+/* 사주길마중 겉모습(같은 화면, 글꼴·색만) — 사주길마중 쪽 안에 틀로 들어갈 때 ?t=gil */
+.gil{--paper:#0F0E0B;--paper-2:#1A1813;--ink:#F3F1EC;--ink-2:#D9D3C5;--muted:#A79F8C;--navy:#E6C27A;--gold:#E6C27A;--gold-soft:#3A3322;--seal:#C9A24E;--line:#3A3322;--good:#E6C27A;--good-soft:#2A2518}
+.gil body{background:var(--paper);color:var(--ink)}
+.gil .hero,.gil .gd-tabs,.gil footer{display:none}
+.gil select,.gil input[type=time],.gil input[type=text],.gil .seg,.gil .feel label{background:#14130F;color:var(--ink);border-color:#5A4E33}
+.gil .seg label:has(input:checked),.gil .feel label:has(input:checked){background:#E6C27A;color:#14130F}
+.gil .go{background:#E6C27A;color:#14130F;box-shadow:0 4px 0 #8A6F3A}
+.gil .head{background:#1A1813;color:#F3F1EC}
+.gil .btn2.fill{background:#E6C27A;color:#14130F}.gil .btn2.line{border-color:#E6C27A;color:#E6C27A}
+.gil a{color:#E6C27A}
+</style>
+<style>.head small{display:block;font-size:15px;font-weight:500;opacity:.85;margin-top:6px}label.check{min-height:48px;display:inline-flex;align-items:center;gap:8px}</style>
+<style>
+.nm .hj{font-size:.62em;font-weight:500;opacity:.8;margin-left:4px}
+.nm .chars{margin:8px 0 6px;font-size:16px;line-height:1.7;color:var(--ink-2)}
+.nm .why3{margin:8px 0 4px;padding-left:18px;font-size:16px;line-height:1.7}
+.nm .why3 li{margin:4px 0}
+.nm details.life{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+.nm details.life summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer;color:var(--seal)}
+.nm details.life p{margin:6px 0;font-size:16px;line-height:1.7}
+.nm details.life .sum{font-weight:700}
+.nm details.life .src{font-size:14px;opacity:.8}
+.nm .save{width:100%;margin-top:8px;min-height:48px}
+.gil .nm details.life summary{color:#E6C27A}
+#result,.nm{scroll-margin-top:136px}
+.nm .own{margin:10px 0 4px;font-size:17px;font-weight:700;line-height:1.6;color:var(--ink)}
+.gil .nm .own{color:#F3F1EC}
+.gil #result,.gil .nm{scroll-margin-top:12px}
+</style>
+</head>
+<body>
+<img class="hero" src="title.png" width="966" height="385" alt="광화문과 산을 수묵으로 그린 그림 위에 '사주는 거들 뿐, 결정은 내가.' 글씨 (AI로 만든 그림)">
+<main class="wrap">
+<nav class="gd-tabs" aria-label="보기 고르기"><ul><li><a href="today.html">오늘의 운세</a></li><li><a href="./">내 사주</a></li><li><a href="gunghap.html">궁합</a></li><li><a href="taekil.html">택일</a></li><li><a href="bond.html">인간관계도</a></li><li><a href="jakmyeong.html" aria-current="page">이름 짓기</a></li></ul></nav>
+
+  <h1>이름짓기 · 무료 작명</h1>
+  <p class="lead">성과 생일만 넣어도 어울리는 이름 다섯 개, 몇 번을 다시 봐도 무료예요. 사주에 부족한 기운을 채우고 부르기 좋은 이름으로 골라 드려요. 가입 없음.</p>
+
+  <form id="f" class="card" novalidate>
+    <fieldset>
+      <legend>성</legend>
+      <input type="text" id="sn" inputmode="text" autocomplete="off" maxlength="2" placeholder="예: 김" aria-label="성 한글">
+      <select id="snh" aria-label="성 한자" hidden></select>
+      <p class="hint" id="snHint">한글로 한두 글자. 성 한자가 여럿이면 고를 수 있어요.</p>
+    </fieldset>
+    <fieldset>
+      <legend>태어난 날 (아직이면 예정일)</legend>
+      <div class="seg" role="radiogroup" aria-label="양력 음력">
+        <label><input type="radio" name="cal" value="solar" checked><span>양력</span></label>
+        <label><input type="radio" name="cal" value="lunar"><span>음력</span></label>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <select id="y" aria-label="태어난 해"></select>
+        <select id="m" aria-label="태어난 달"></select>
+        <select id="d" aria-label="태어난 날"></select>
+      </div>
+      <label class="check" id="leapWrap" hidden><input type="checkbox" id="leap"> 윤달이에요</label>
+    </fieldset>
+    <fieldset>
+      <legend>태어난 시간</legend>
+      <input type="time" id="t" aria-label="태어난 시간">
+      <label class="check"><input type="checkbox" id="tu" checked> 몰라요</label>
+    </fieldset>
+    <fieldset>
+      <legend>성별</legend>
+      <div class="seg" role="radiogroup" aria-label="성별">
+        <label><input type="radio" name="g" value="1"><span>남자</span></label>
+        <label><input type="radio" name="g" value="2"><span>여자</span></label>
+        <label><input type="radio" name="g" value="0" checked><span>안 고름</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>원하는 느낌 (두 개까지)</legend>
+      <div class="feel" id="feel">
+        <label><input type="checkbox" value="밝"><span>밝은</span></label>
+        <label><input type="checkbox" value="단"><span>단단한</span></label>
+        <label><input type="checkbox" value="따"><span>따뜻한</span></label>
+        <label><input type="checkbox" value="지"><span>지혜로운</span></label>
+        <label><input type="checkbox" value="부"><span>부드러운</span></label>
+        <label><input type="checkbox" value="당"><span>당당한</span></label>
+      </div>
+    </fieldset>
+    <button class="go" type="submit">이름 보기</button>
+    <p class="err" id="err" role="alert"></p>
+    <p class="safe">넣은 성과 생일은 이 화면 안에서만 쓰이고, 어디에도 보내거나 저장하지 않아요.</p>
+  </form>
+
+  <section id="result" hidden aria-live="polite"></section>
+
+  <footer>
+    <p>사주는 거들 뿐, 결정은 내가.</p>
+    <p>맨 위 그림은 AI로 만든 그림이에요.</p>
+    <p><a href="privacy.html">개인정보 처리 안내</a> | <a href="guide.html">이용 안내</a></p>
+    <p>© 2026 사주는 거들 뿐</p>
+  </footer>
+</main>
+<script src="core.js"></script>
+<script src="js/ko_name_data_v1.js"></script>
+<script src="js/ko_name_v1.js"></script>
+<script src="js/ko_name_text_v1.js"></script>
+<script src="js/ko_name_page_v1.js"></script>
+</body>
+</html>
