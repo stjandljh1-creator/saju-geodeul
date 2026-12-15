@@ -33,7 +33,7 @@
     inner.className = "ks-fold-in";
     var note = document.createElement("p");
     note.className = "scw-help";
-    note.textContent = "바꾸지 않아도 기본값으로 계산해요.";
+    note.textContent = "바꾸지 않아도 기본값으로 봐 드려요.";
     inner.appendChild(note);
     [cityRow, solarFold, luckRow].forEach(function (el) { if (el) inner.appendChild(el); });
     d.appendChild(inner);

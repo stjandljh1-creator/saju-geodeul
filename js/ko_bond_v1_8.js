@@ -16,7 +16,7 @@
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   }
   function pname(gz) {
-    return (GAN_KO[gz[0]] || "") + (ZHI_KO[gz[1]] || "") + "(" + gz + ")";
+    var k = (GAN_KO[gz[0]] || "") + (ZHI_KO[gz[1]] || ""); return k || gz;
   }
   function opt(sel, v, t) {
     var o = document.createElement("option");
@@ -251,8 +251,8 @@
   var SAFE_SRC = "번호 출처: 112는 국가법령정보센터 「112신고의 운영 및 처리에 관한 법률」, 1366은 여성긴급전화 1366 누리집(women1366.kr)과 성평등가족부 누리집(mogef.go.kr), 1388은 성평등가족부 누리집. 2026-10-20 확인. 109는 보건복지부 보건복지상담센터 129 사이트의 자살예방상담전화 안내(129.go.kr/109), 2026-10-03 확인. 1577-0199는 같은 쪽의 정신건강 상담전화 안내(24시간 정신건강 상담), 2026-12-07 확인.";
   var CONSENT_LABEL = "함께 넣는 모든 사람에게 이 칸에서 생일로 사주를 견주어 본다고 알렸고, 모두 괜찮다고 했어요";
   var CONSENT_NOTE = "함께 넣는 사람 중 한 명이라도 모르거나 원하지 않는다면 넣지 마세요. 이름·연락처·사진과 함께 올리거나 퍼뜨리지 마세요.";
-  var PRIVACY_NOTE = "입력한 생일·태어난 시는 어디에도 보내거나 저장하지 않고, 이 기기 안에서만 계산해요. 쿠키와 주소창에도 남기지 않아요.";
-  var OPEN_SUB = "이름은 받지 않아요 · 숫자로 매기지 않아요 · 입력한 생일은 이 기기 안에서만 계산해요";
+  var PRIVACY_NOTE = "입력한 생일·태어난 시는 어디에도 보내거나 저장하지 않고, 이 기기 안에서만 써요. 쿠키와 주소창에도 남기지 않아요.";
+  var OPEN_SUB = "이름은 받지 않아요 · 숫자로 매기지 않아요 · 입력한 생일은 이 기기 안에서만 써요";
   var AGE_MSG = "이 칸은 안내 기준에 따라 모든 사람이 만 14세 이상일 때만 결과를 보여 드려요.";
   var AGREE_MSG = "함께 넣는 모든 사람이 괜찮다고 했는지 확인해 주세요. 알리지 않거나 원하지 않는 사람의 생일은 넣지 않는 것이 이 칸의 약속이에요.";
   function svgHtml(res, people) {
@@ -285,7 +285,7 @@
     var c = res.card, sec = function(cls, h, t) {
       return '<div class="kb-sec ' + cls + '"><h3 class="kb-lab">' + esc(h) + '</h3><p class="kb-cp">' + esc(t) + "</p></div>";
     };
-    var why = '<ul class="kb-why-list"><li>' + res.n + "명의 태어난 날 글자 두 개씩(일 기둥)만 견줬어요.</li><li>중심 글자의 기운 관계: 같은 기운 " + res.same + "쌍, 낳는 방향 " + res.gen + "쌍, 맞닿는 방향 " + res.ctl + "쌍 / 위 글자 묶임 " + res.ganhe + "쌍</li><li>아래 글자끼리: 짝 " + res.he + "쌍, 맞섬 " + res.chong + '쌍</li><li>이 숫자로 위 카드의 말을 골랐어요. 쌍 수가 많고 적음은 좋고 나쁨이 아니에요.</li></ul><p class="kb-why-note">위 말은 이 근거를 바탕으로 이 사이트가 풀어 쓴 것이고, 옛 책의 규칙을 그대로 옮긴 것은 아니에요. 같은 입력이면 같은 말이 나와요. 점수와 순위는 매기지 않았고, 시기가 좋다 나쁘다를 가르는 말도 하지 않았어요. 연·월·시 기둥과 10년 흐름은 보지 않았어요.</p>';
+    var why = '<ul class="kb-why-list"><li>' + res.n + "명의 태어난 날 글자 두 개씩만 견줬어요.</li><li>중심 글자의 기운 관계: 같은 기운 " + res.same + "쌍, 낳는 방향 " + res.gen + "쌍, 맞닿는 방향 " + res.ctl + "쌍 / 위 글자 묶임 " + res.ganhe + "쌍</li><li>아래 글자끼리: 짝 " + res.he + "쌍, 맞섬 " + res.chong + '쌍</li><li>이 숫자로 위 카드의 말을 골랐어요. 쌍 수가 많고 적음은 좋고 나쁨이 아니에요.</li></ul><p class="kb-why-note">위 말은 이 근거를 바탕으로 이 사이트가 풀어 쓴 것이고, 옛 책의 규칙을 그대로 옮긴 것은 아니에요. 같은 입력이면 같은 말이 나와요. 점수와 순위는 매기지 않았고, 시기가 좋다 나쁘다를 가르는 말도 하지 않았어요. 태어난 해·달·시 글자와 10년 흐름은 보지 않았어요.</p>';
     return '<section id="kb-card" class="kb-card" aria-labelledby="kb-card-h"><h2 id="kb-card-h" class="kb-card-h">' + esc(CARD_TITLE) + '</h2><div class="kb-sec kb-flow"><h3 class="kb-lab">' + esc(CARD_LABEL.flow) + '</h3><p class="kb-cp kb-cp1">' + esc(c.l1) + '</p><p class="kb-cp kb-cp2">' + esc(c.l2) + "</p></div>" + sec("kb-help", CARD_LABEL.help, c.l3) + sec("kb-watch", CARD_LABEL.watch, c.l4) + sec("kb-act", CARD_LABEL.act, c.l5) + '<p class="kb-hope">' + esc(c.l6) + '</p><details class="kb-why"><summary>이 말의 근거</summary>' + why + '</details><p class="kb-cardfoot">' + esc(CARD_FOOT) + "</p></section>";
   }
   var REL_NAME = {
@@ -352,7 +352,7 @@
       var elc, sub;
       if (p.kind === "same") {
         elc = "같은 ‘" + EL_KO[p.ea] + "’";
-        sub = "같은 기운 · 음양은 " + (p.yy ? "같음" : "다름");
+        sub = "같은 기운 · 부드럽고 힘찬 성질은 " + (p.yy ? "같음" : "다름");
       } else if (p.kind === "gen") {
         elc = p.from + "의 ‘" + EL_KO[p.ef] + "’" + EL_I[p.ef] + " " + p.to + "의 ‘" + EL_KO[p.et] + "’" + EL_EUL[p.et] + " 낳음";
         sub = "낳는 방향";
@@ -368,7 +368,7 @@
   }
   function guideLines(res) {
     var g = [];
-    if (res.same) g.push("같은 기운: 두 사람의 중심 글자(태어난 날의 위 글자)가 같은 기운이에요. 닮은 결에 빗대어 풀어요. 음양까지 같은지는 두 사람씩 읽기 표에 적었어요.");
+    if (res.same) g.push("같은 기운: 두 사람의 중심 글자(태어난 날의 위 글자)가 같은 기운이에요. 닮은 결에 빗대어 풀어요. 부드럽고 힘찬 성질까지 같은지는 두 사람씩 읽기 표에 적었어요.");
     if (res.gen) g.push("낳는 방향: 한 사람의 기운이 다른 사람의 기운을 낳는 방향이에요. 전통에서는 기운을 건네는 방향으로 풀어 읽어요.");
     if (res.ctl) g.push("맞닿는 방향: 한 사람의 기운이 다른 사람의 기운에 맞닿는 방향이에요. 전통에서는 맞닿아 다듬는 힘으로 풀어 읽어요. 좋고 나쁨을 가르는 말이 아니에요.");
     if (res.ganhe) g.push("위 글자 묶임: 두 중심 글자가 전통에서 묶이는 한 쌍으로 보는 조합이에요. 관계가 정해졌다는 뜻은 아니에요.");
@@ -383,12 +383,12 @@
     var anyUnknown = people.some(function(p) {
       return !p.pillars.hour;
     });
-    var why = "이 칸에서 실제로 본 것: 두 사람씩 묶어 ① 중심 글자(태어난 날의 위 글자)의 기운 관계와 위 글자 묶임, ② 태어난 날의 아래 글자끼리의 짝·맞섬만 봤어요. 겉으로 보이는 글자(일 기둥)만 기준이에요. 연·월·시 기둥, 세 글자 모임·형·위 글자 맞섬, 10년 흐름은 보지 않았어요. 기운 분포는 사람마다 중심 글자 한 글자씩만 센 것이라 사주 전체의 분포가 아니에요. 같은 기운일 때만 음양을 견줬어요. " + (anyUnknown ? "태어난 시를 모른다고 한 사람은 낮 12시로 두고 일 기둥만 썼고, 시 기둥은 쓰지 않았어요. " : "") + (tm ? tm + " " : "") + "다른 사람들의 출생지는 묻지 않고 서울로 두었어요. 지역 보정(" + (SOLAR_KO[set.solarTimeMode] || "기본") + ")과 밤 11시대 처리(" + (set.lateZi === "birth" ? "태어난 날로 두기" : "다음 날로 계산") + ")는 내가 입력한 설정과 같게 맞췄어요. 점수와 순위는 매기지 않았고, 둘씩 늘어놓은 순서는 입력 순서일 뿐이에요. 음양과 기둥 자리에 뜻을 붙이는 풀이 틀은 이 사이트가 정한 읽기예요. 같은 입력이면 같은 문장이 나와요.";
+    var why = "이 칸에서 실제로 본 것: 두 사람씩 묶어 ① 중심 글자(태어난 날의 위 글자)의 기운 관계와 위 글자 묶임, ② 태어난 날의 아래 글자끼리의 짝·맞섬만 봤어요. 겉으로 보이는 태어난 날 글자만 기준이에요. 태어난 해·달·시 글자, 세 글자 모임·형·위 글자 맞섬, 10년 흐름은 보지 않았어요. 기운 분포는 사람마다 중심 글자 한 글자씩만 센 것이라 사주 전체의 분포가 아니에요. 같은 기운일 때만 부드럽고 힘찬 성질을 견줬어요. " + (anyUnknown ? "태어난 시를 모른다고 한 사람은 낮 12시로 두고 태어난 날 글자만 썼고, 태어난 시 글자는 쓰지 않았어요. " : "") + (tm ? tm + " " : "") + "다른 사람들의 출생지는 묻지 않고 서울로 두었어요. 태어난 곳 시각 맞춤(" + (SOLAR_KO[set.solarTimeMode] || "기본") + ")과 밤 11시대 처리(" + (set.lateZi === "birth" ? "태어난 날로 두기" : "다음 날로 보기") + ")는 내가 입력한 설정과 같게 맞췄어요. 점수와 순위는 매기지 않았고, 둘씩 늘어놓은 순서는 입력 순서일 뿐이에요. 부드럽고 힘찬 성질과 글자 자리에 뜻을 붙이는 풀이 틀은 이 사이트가 정한 읽기예요. 같은 입력이면 같은 문장이 나와요.";
     var rows = people.map(function(pp, i) {
       return '<tr><th scope="row">' + esc(labelOf(i)) + "</th><td>" + esc(pname(pp.pillars.day)) + "</td><td>" + esc(EL_KO[pp.dayEl]) + (C.GAN_YANG[pp.dayGan] ? ", 양" : ", 음") + "</td></tr>";
     }).join("");
-    var detail = '<h3 class="kb-ph">' + res.n + '명의 관계도<em>점수·순위 없음 · 입력한 순서대로</em></h3><p class="dr-t kb-p kb-note">' + esc(NOTE_TOP) + "</p>" + svgHtml(res, people) + '<p class="dr-t kb-p kb-legend">실선은 아래 글자끼리 짝, 점선은 맞섬이에요. 선이 없는 쌍은 짝·맞섬이 둘 다 아니에요. 동그라미 아래 글자는 중심 글자의 기운이에요.</p><div class="kb-tw"><table class="kb-t"><thead><tr><th></th><th scope="col">일 기둥</th><th scope="col">중심 글자 기운</th></tr></thead><tbody>' + rows + '</tbody></table></div><h4 class="kb-bh">묶음 전체</h4>' + res.group.map(para).join("") + '<h4 class="kb-bh">두 사람씩 읽기</h4><div class="kb-tw"><table class="kb-t kb-t3"><thead><tr><th scope="col">두 사람</th><th scope="col">중심 글자</th><th scope="col">아래 글자</th></tr></thead><tbody>' + pairRows(res) + '</tbody></table></div><h4 class="kb-bh">읽는 법</h4>' + guideLines(res).map(para).join("") + '<h4 class="kb-bh">이야기 나눠 볼 거리</h4>' + res.talk.map(para).join("") + '<details class="dr-why kb-basis"><summary>이렇게 읽은 근거</summary><p class="dr-t">' + esc(why) + "</p></details>";
-    return '<div class="kb-res" id="kb-res" tabindex="-1">' + cardHtml(res) + '<p class="dr-t kb-p kb-note kb-nodecide">' + esc((teen ? NO_DECIDE_YOUNG : res.n === 2 ? NO_DECIDE_ADULT : NO_DECIDE_MANY) + " " + CAPTURE) + '</p><p class="dr-t kb-p kb-note kb-counsel">' + esc(COUNSEL) + '</p><details class="kb-fold" id="kb-detail"><summary class="kb-fold-sum"><span>자세히 보기</span><span class="kb-fold-sub">그림 · 표 · 두 사람씩 읽기 · 계산 근거</span></summary><div class="kb-fold-body">' + detail + "</div></details>" + safeHtml(res.n) + "</div>";
+    var detail = '<h3 class="kb-ph">' + res.n + '명의 관계도<em>점수·순위 없음 · 입력한 순서대로</em></h3><p class="dr-t kb-p kb-note">' + esc(NOTE_TOP) + "</p>" + svgHtml(res, people) + '<p class="dr-t kb-p kb-legend">실선은 아래 글자끼리 짝, 점선은 맞섬이에요. 선이 없는 쌍은 짝·맞섬이 둘 다 아니에요. 동그라미 아래 글자는 중심 글자의 기운이에요.</p><div class="kb-tw"><table class="kb-t"><thead><tr><th></th><th scope="col">태어난 날 글자</th><th scope="col">중심 글자 기운</th></tr></thead><tbody>' + rows + '</tbody></table></div><h4 class="kb-bh">묶음 전체</h4>' + res.group.map(para).join("") + '<h4 class="kb-bh">두 사람씩 읽기</h4><div class="kb-tw"><table class="kb-t kb-t3"><thead><tr><th scope="col">두 사람</th><th scope="col">중심 글자</th><th scope="col">아래 글자</th></tr></thead><tbody>' + pairRows(res) + '</tbody></table></div><h4 class="kb-bh">읽는 법</h4>' + guideLines(res).map(para).join("") + '<h4 class="kb-bh">이야기 나눠 볼 거리</h4>' + res.talk.map(para).join("") + '<details class="dr-why kb-basis"><summary>이렇게 읽은 근거</summary><p class="dr-t">' + esc(why) + "</p></details>";
+    return '<div class="kb-res" id="kb-res" tabindex="-1">' + cardHtml(res) + '<p class="dr-t kb-p kb-note kb-nodecide">' + esc((teen ? NO_DECIDE_YOUNG : res.n === 2 ? NO_DECIDE_ADULT : NO_DECIDE_MANY) + " " + CAPTURE) + '</p><p class="dr-t kb-p kb-note kb-counsel">' + esc(COUNSEL) + '</p><details class="kb-fold" id="kb-detail"><summary class="kb-fold-sum"><span>자세히 보기</span><span class="kb-fold-sub">그림 · 표 · 두 사람씩 읽기 · 풀이 근거</span></summary><div class="kb-fold-body">' + detail + "</div></details>" + safeHtml(res.n) + "</div>";
   }
   var css = document.createElement("style");
   css.textContent = [
@@ -621,7 +621,7 @@
           return;
         }
         chB.__unk = tu;
-        if (!tu) notes.push(labelOf(i + 1) + "이 적은 시계 시각 " + X.input.clockTime + "은 지역 보정(" + (SOLAR_KO[set.solarTimeMode] || "기본") + ", " + (X.time.solarCorrection ? X.time.solarCorrection.appliedMinutes : 0) + "분)을 거친 " + X.time.effectiveLocal.slice(-5) + "로 계산했어요.");
+        if (!tu) notes.push(labelOf(i + 1) + "이 적은 시계 시각 " + X.input.clockTime + "은 태어난 곳 시각 맞춤(" + (SOLAR_KO[set.solarTimeMode] || "기본") + ", " + (X.time.solarCorrection ? X.time.solarCorrection.appliedMinutes : 0) + "분)을 거친 " + X.time.effectiveLocal.slice(-5) + "로 봤어요.");
         people.push(chB);
         keyParts.push(sd.join("-") + (tu ? "U" : g("kb-hr").value + ":" + g("kb-mn").value));
       }

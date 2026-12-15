@@ -90,13 +90,14 @@
   function pickTail(e) {
     var arr = TX.EL[e][2], u = PG.tails[e] || 0; PG.tails[e] = u + 1; return arr[u % arr.length];
   }
+  function rawW(n) { var a = n.chars[0].w, b = n.chars[1].w, t = [].concat(n.surW).reduce(function (x, y) { return x + y; }, 0); return [a + b, t + a, t + b, t + a + b]; }
   function periods(n) {
     return n.four.map(function (k, i) {
       var txt = i === 0 ? (TX.KID[k] || "") : (TX.G[k] ? TX.G[k][1] : "");
       if (PG.said[txt]) txt = i > 0 ? (TX.ALT[k] || txt) : josa(n.chars[1].q, "을", "를") + " 키워 가기 좋아요.";
       for (var f = 0; PG.said[txt] && f < TX.FALL.length; f++) txt = TX.FALL[(PG.fall++) % TX.FALL.length];
       PG.said[txt] = 1;
-      return { when: TX.PERIOD[i], text: txt };
+      return { when: TX.PERIOD[i], text: txt, src: ["이름 두 글자", "성과 첫 글자", "성과 끝 글자", "세 글자 모두"][i] + " " + rawW(n)[i] + "획" };   // 81 넘어 줄인 수 말고 실제 획 (검증 21:32 덧)   // (12/15판) 갈래마다 어느 글자 몇 획에서 나온 말인지
     });
   }
   // 한 줄 총평: 이름마다 다른 수(젊을 때·한창때·나이 들어)의 '이런 사람'으로 — 같은 쪽에서 겹치면 다음 갈래
@@ -123,9 +124,9 @@
     h += '<p class="chars">' + n.chars.map(function (c) { return esc(charLine(c)); }).join("<br>") + "</p>";
     h += '<p class="own">' + esc(L[0]) + '</p><ul class="why3">' + L.slice(1).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
     h += '<details class="life"><summary>앞으로 이런 사람 · 풀이 더 보기</summary>';
-    h += P.map(function (p) { return '<p><b>' + esc(p.when) + "</b> " + esc(p.text) + "</p>"; }).join("");
+    h += P.map(function (p) { return '<p><b>' + esc(p.when) + "</b> " + esc(p.text) + (p.src ? '<br><span class="hs">' + esc(p.src) + "</span>" : "") + "</p>"; }).join("");
     h += '<p class="sum">한 줄로: ' + esc(n._S) + '</p>';
-    h += '<p class="src">획 수는 옛 작명에서 세는 방식으로 셌어요. 시기 풀이는 옛 이름 풀이를 쉬운 말로 옮긴 참고용이에요.</p>';
+    h += '<p class="src">획 수는 옛 작명에서 세는 방식(글자를 이루는 본래 모양대로 세는 방식)으로 셌어요. 그래서 흔히 쓰는 획 수와 다를 수 있어요. 시기 풀이는 옛 이름 풀이를 쉬운 말로 옮긴 참고용이에요.</p>';
     h += '<button type="button" class="btn2 line save" data-i="' + idx + '">이 이름 풀이서 그림으로 저장</button></details></div>';
     return h;
   }

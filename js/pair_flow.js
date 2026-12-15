@@ -194,7 +194,7 @@
     });
   }
   // 궁합 결과: 사주 글자 표·풀이 칸 접기
-  var FOLD = /네 기둥|중심 글자|글자 수|육합|육충|짝·맞섬|아래 글자/;
+  var FOLD = /네 기둥|중심 글자|태어난 해·달·날·시 글자|태어난 날 글자|글자 수|육합|육충|짝·맞섬|아래 글자/;   // (12/15판) 제목 쉬운 말로 바꾼 뒤에도 접히게
   function foldCompat() {
     var out = document.getElementById("kc-out"); if (!out || out.getAttribute("data-pf-fold")) return;
     var hs = [].filter.call(out.querySelectorAll("h4.kc-bh"), function (h) { return FOLD.test(h.textContent); });

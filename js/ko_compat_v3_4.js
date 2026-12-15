@@ -9,7 +9,7 @@
   var EL_ORDER = ["wood", "fire", "earth", "metal", "water"];
   var PK = { year: "태어난 해", month: "태어난 달", day: "태어난 날", hour: "태어난 시" };
   var PK_AREA = { year: "바깥 세상을 대하는 모습", month: "일과 사회생활", day: "가장 가까운 사이", hour: "속마음과 앞으로의 바람" };
-  var PK_ROW = { year: "연 기둥", month: "월 기둥", day: "일 기둥", hour: "시 기둥" };
+  var PK_ROW = { year: "태어난 해", month: "태어난 달", day: "태어난 날", hour: "태어난 시" };
   var REL_TYPES = [
     { key: "lover", ko: "연인·배우자", young: "연인" },
     { key: "family", ko: "가족" },
@@ -21,7 +21,7 @@
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   }
   function pname(gz) {
-    return (GAN_KO[gz[0]] || "") + (ZHI_KO[gz[1]] || "") + "(" + gz + ")";
+    var k = (GAN_KO[gz[0]] || "") + (ZHI_KO[gz[1]] || ""); return k || gz;
   }
   function opt(sel, v, t) {
     var o = document.createElement("option");
@@ -84,7 +84,7 @@
     }
   };
   var GOD_NAME = { bigyeon: "나와 닮은 힘", geopjae: "곁에서 겨루는 힘", siksin: "풀어내는 힘", sanggwan: "튀어나오는 힘", pyeonjae: "뻗어 나가는 힘", jeongjae: "꾸준히 쌓는 힘", pyeongwan: "몰아붙이는 힘", jeonggwan: "바르게 이끄는 힘", pyeonin: "색다르게 보살피는 힘", jeongin: "든든히 감싸는 힘" };
-  var READ_NOTE = "두 사람의 중심 글자를 서로 견주는 읽기는 이 사이트가 정한 방식이에요. 이 사이트에서는 ‘보는 사람에게 상대가 어떤 힘으로 읽히나’로 풀어 써요.";
+  var READ_NOTE = "두 사람의 태어난 날 글자를 서로 견주는 읽기는 이 사이트가 정한 방식이에요. 이 사이트에서는 ‘보는 사람에게 상대가 어떤 힘으로 읽히나’로 풀어 써요.";
   var READ_DIFF = "두 방향이 달라 보이는 건 같은 사이를 서로 다른 쪽에서 보기 때문이에요.";
   var READ_SAME = "두 방향이 같은 사이예요.";
   var PROMPTS = {
@@ -99,21 +99,21 @@
     ctl: "서로에게 자극이 되는 순간이 언제인지 이야기해 보세요."
   };
   var ELREL = {
-    same: "두 사람의 중심 글자가 같은 기운이에요. 비슷한 결이라 말이 통하기 쉽고, 비슷해서 부딪치는 날도 있을 수 있어요.",
+    same: "두 사람의 태어난 날 글자가 같은 기운이에요. 비슷한 결이라 말이 통하기 쉽고, 비슷해서 부딪치는 날도 있을 수 있어요.",
     giveAB: "기운으로는 내 기운이 상대 기운을 낳는 방향에 놓여요. 전통에서는 낳는 쪽을 기운을 건네고 쓰는 쪽으로 읽기도 해요. 어느 쪽이 위라는 뜻은 아니에요.",
     giveBA: "기운으로는 상대 기운이 내 기운을 낳는 방향에 놓여요. 전통에서는 낳는 쪽을 기운을 건네고 쓰는 쪽으로 읽기도 해요. 어느 쪽이 위라는 뜻은 아니에요.",
-    ctlAB: "기운으로는 내 기운이 상대 기운을 누르는 방향에 놓여요. 전통에서는 극하는 관계를 서로 견제하고 자극하는 힘으로 읽어요. 이 사이트에서는 ‘서로에게 자극이 되는 방향’으로만 풀어 읽어요. 누가 누구를 이끈다는 뜻이 아니고, 좋고 나쁨도 아니에요.",
-    ctlBA: "기운으로는 상대 기운이 내 기운을 누르는 방향에 놓여요. 전통에서는 극하는 관계를 서로 견제하고 자극하는 힘으로 읽어요. 이 사이트에서는 ‘서로에게 자극이 되는 방향’으로만 풀어 읽어요. 누가 누구를 이끈다는 뜻이 아니고, 좋고 나쁨도 아니에요."
+    ctlAB: "기운으로는 내 기운이 상대 기운을 누르는 방향에 놓여요. 전통에서는 한쪽이 다른 쪽을 누르는 관계를 서로 견제하고 자극하는 힘으로 읽어요. 이 사이트에서는 ‘서로에게 자극이 되는 방향’으로만 풀어 읽어요. 누가 누구를 이끈다는 뜻이 아니고, 좋고 나쁨도 아니에요.",
+    ctlBA: "기운으로는 상대 기운이 내 기운을 누르는 방향에 놓여요. 전통에서는 한쪽이 다른 쪽을 누르는 관계를 서로 견제하고 자극하는 힘으로 읽어요. 이 사이트에서는 ‘서로에게 자극이 되는 방향’으로만 풀어 읽어요. 누가 누구를 이끈다는 뜻이 아니고, 좋고 나쁨도 아니에요."
   };
-  var YY_SAME = "음양도 같아서 더 닮은 결로 읽을 수 있어요.";
-  var YY_DIFF = "음양은 달라서, 닮은 가운데 표현 방식은 다를 수 있어요.";
-  var GANHE_LOVER = "두 중심 글자는 전통에서 서로 이끌려 묶이는 짝으로 읽는 조합이에요. 가까워지는 데 이끌림이 있다고 읽기도 하지만, 관계가 정해졌다는 뜻은 아니에요.";
-  var GANHE = "두 중심 글자는 전통에서 서로 이끌려 묶이는 짝으로 읽는 조합이에요. 마음이 쉽게 닿는 쪽으로 읽기도 하지만, 관계가 정해졌다는 뜻은 아니에요.";
+  var YY_SAME = "같은 기운 안에서도 결까지 같아서 더 닮은 쪽으로 읽을 수 있어요.";
+  var YY_DIFF = "같은 기운이지만 결이 달라서, 닮은 가운데 표현 방식은 다를 수 있어요.";
+  var GANHE_LOVER = "두 사람의 태어난 날 글자는 전통에서 서로 이끌려 묶이는 짝으로 읽는 조합이에요. 가까워지는 데 이끌림이 있다고 읽기도 하지만, 관계가 정해졌다는 뜻은 아니에요.";
+  var GANHE = "두 사람의 태어난 날 글자는 전통에서 서로 이끌려 묶이는 짝으로 읽는 조합이에요. 마음이 쉽게 닿는 쪽으로 읽기도 하지만, 관계가 정해졌다는 뜻은 아니에요.";
   var NOT_USED = "세 글자 모임·형·위 글자 맞섬·10년 흐름·두 사람 사이의 힘 읽기 같은 것은 보지 않았어요.";
   var HIDE_NOTE = "겉으로 보이는 글자만 센 표예요(숨은 글자 제외).";
-  var TRIM_ONE = "한 사람은 태어난 시를 몰라서, 두 사람 모두 시 기둥을 빼고 여섯 글자씩 견줬어요(기운 글자 수만 시 기둥을 뺐고, 아래 짝·맞섬은 아는 기둥을 모두 봤어요).";
-  var TRIM_BOTH = "두 사람 모두 태어난 시를 몰라서 여섯 글자씩 견줬어요(기운 글자 수만 시 기둥을 뺐고, 아래 짝·맞섬은 아는 기둥을 모두 봤어요).";
-  var FULL8 = "두 사람 모두 시 기둥까지 있어서 여덟 글자씩 견줬어요.";
+  var TRIM_ONE = "한 사람은 태어난 시를 몰라서, 두 사람 모두 태어난 시 글자를 빼고 여섯 글자씩 견줬어요(기운 글자 수만 태어난 시 글자를 뺐고, 아래 짝·맞섬은 아는 자리를 모두 봤어요).";
+  var TRIM_BOTH = "두 사람 모두 태어난 시를 몰라서 여섯 글자씩 견줬어요(기운 글자 수만 태어난 시 글자를 뺐고, 아래 짝·맞섬은 아는 자리를 모두 봤어요).";
+  var FULL8 = "두 사람 모두 태어난 시 글자까지 있어서 여덟 글자씩 견줬어요.";
   function balOnlyB(e, n) {
     return "겉으로 보이는 글자 기준으로, 나에게는 ‘" + EL_KO[e] + "’ 글자가 보이지 않는데 상대에게는 " + n + "개 있어요. 서로 다른 결이 눈에 띄는 지점일 수 있어요.";
   }
@@ -139,9 +139,9 @@
   function relOther(who, pos, type, young) {
     var head = who === "A" ? "나의 아래 글자가 상대의 " : "상대의 아래 글자가 나의 ";
     var tail = type === "he" ? "이 자리에서 맞는 지점이 있을 수 있다고 읽어요." : "이 자리에서 방식이 다르게 느껴질 수 있다고 읽어요.";
-    return head + PK[pos] + " 기둥 아래 글자와 " + (type === "he" ? "짝(여섯 쌍 가운데 하나로 짝을 이룸)" : "맞섬(글자 두 개가 마주 보는 짝)") + "이에요. 이 사이트의 뜻풀이로는 " + PK[pos] + " 기둥을 ‘" + areaOf(pos, young) + "’을 보는 자리로 읽어요. " + tail;
+    return head + PK[pos] + " 아래 글자와 " + (type === "he" ? "짝(여섯 쌍 가운데 하나로 짝을 이룸)" : "맞섬(글자 두 개가 마주 보는 짝)") + "이에요. 이 사이트의 뜻풀이로는 " + PK[pos] + " 자리를 ‘" + areaOf(pos, young) + "’을 보는 자리로 읽어요. " + tail;
   }
-  var REL_NONE = "내 아래 글자와 상대의 아는 기둥 아래 글자, 상대 아래 글자와 내 아는 기둥 아래 글자를 봤는데 걸리는 짝·맞섬이 없어요. 세 글자 모임·형·위 글자 맞섬은 보지 않았어요.";
+  var REL_NONE = "내 아래 글자와 상대의 아는 아래 글자, 상대 아래 글자와 내 아는 아래 글자를 봤는데 걸리는 짝·맞섬이 없어요. 세 글자 모임·형·위 글자 맞섬은 보지 않았어요.";
   function dayBranchRels(ca, cb) {
     var out = [], pa = Object.keys(ca.pillars), pb = Object.keys(cb.pillars);
     pb.forEach(function(k) {
@@ -173,7 +173,7 @@
   function compare(ca, cb, relKey, hashKey, young) {
     var dgA = ca.dayGan, dgB = cb.dayGan, ea = ca.dayEl, eb = cb.dayEl, used = [];
     var res = { dayEl: [], read: [], bal: [], rel: [], talk: [], used, notUsed: NOT_USED };
-    res.dayEl.push("나는 ‘" + EL_KO[ea] + "’, 상대는 ‘" + EL_KO[eb] + "’ 쪽의 중심 글자예요.");
+    res.dayEl.push("나는 ‘" + EL_KO[ea] + "’, 상대는 ‘" + EL_KO[eb] + "’ 쪽의 태어난 날 글자예요.");
     var r = C.relationOf(ea, eb), kind;
     if (r === "bigyeop") kind = "same";
     else if (r === "siksang") kind = "giveAB";
@@ -184,13 +184,14 @@
     if (kind === "same") res.dayEl.push(C.GAN_YANG[dgA] === C.GAN_YANG[dgB] ? YY_SAME : YY_DIFF);
     var ganhe = C.isGanHe(dgA, dgB);
     if (ganhe) res.dayEl.push(relKey === "lover" ? GANHE_LOVER : GANHE);
-    used.push("두 중심 글자의 기운 관계(" + { same: "같은 기운", giveAB: "내가 상대를 낳음", giveBA: "상대가 나를 낳음", ctlAB: "내가 상대를 극함", ctlBA: "상대가 나를 극함" }[kind] + ")", "위 글자 묶임(" + (ganhe ? "해당" : "해당 없음") + ")");
+    used.push("두 사람의 태어난 날 글자의 기운 관계(" + { same: "같은 기운", giveAB: "내가 상대를 낳음", giveBA: "상대가 나를 낳음", ctlAB: "내가 상대를 누름", ctlBA: "상대가 나를 누름" }[kind] + ")", "위 글자 묶임(" + (ganhe ? "해당" : "해당 없음") + ")");
     var gAB = C.tenGod(dgA, dgB), gBA = C.tenGod(dgB, dgA);
-    res.read.push(READ_NOTE);
+    // (12/15판 사주팀) 읽는 법 설명(READ_NOTE)은 답 앞에서 빼고 근거(why)에만 — 지시_1236 답 먼저
+    res.gAB = gAB; res.gBA = gBA;
     res.read.push(LEAD.A + GOD_SENT[relKey][gAB]);
     res.read.push(LEAD.B + GOD_SENT[relKey][gBA]);
     res.read.push(gAB !== gBA ? READ_DIFF : READ_SAME);
-    used.push("서로가 상대의 중심 글자를 어떤 힘으로 읽는지(내 중심 글자 기준 상대는 " + GOD_NAME[gAB] + " / 상대 중심 글자 기준 나는 " + GOD_NAME[gBA] + ")");
+    used.push("서로가 상대의 태어난 날 글자를 어떤 힘으로 읽는지(내 태어난 날 글자 기준 상대는 " + GOD_NAME[gAB] + " / 상대 태어난 날 글자 기준 나는 " + GOD_NAME[gBA] + ")");
     var hourA = !!ca.pillars.hour, hourB = !!cb.pillars.hour, withHour = hourA && hourB;
     var n = withHour ? 8 : 6, a = visCounts(ca, withHour), b = visCounts(cb, withHour), diff = 0, cand = [];
     EL_ORDER.forEach(function(e) {
@@ -210,7 +211,7 @@
     });
     res.bal.push(ratio <= 0.19 ? BAL_SIM : ratio >= 0.5 ? BAL_DIF : BAL_MIX);
     res.counts = { a, b, n, withHour, hourA, hourB };
-    used.push("기운 글자 수(겉으로 보이는 글자만, 숨은 글자 제외, " + (withHour ? "여덟 글자씩" : "시 기둥을 뺀 여섯 글자씩") + ")");
+    used.push("기운 글자 수(겉으로 보이는 글자만, 숨은 글자 제외, " + (withHour ? "여덟 글자씩" : "태어난 시 글자를 뺀 여섯 글자씩") + ")");
     var rels = dayBranchRels(ca, cb);
     rels.forEach(function(x) {
       if (x.who === "A" && x.pos === "day") res.rel.push(x.type === "he" ? DD_HE : DD_CHONG);
@@ -224,7 +225,7 @@
       if (last >= 0) res.rel[last] += " " + (tp === "he" ? END_HE : END_CHONG);
     });
     if (!rels.length) res.rel.push(REL_NONE);
-    used.push("아래 글자와 상대 기둥 아래 글자 사이의 짝·맞섬(" + (rels.length ? rels.length + "건, 전부 위에 보여 드렸어요" : "걸리는 짝 없음") + ")");
+    used.push("아래 글자와 상대 아래 글자 사이의 짝·맞섬(" + (rels.length ? rels.length + "건, 전부 위에 보여 드렸어요" : "걸리는 짝 없음") + ")");
     var pr = PROMPTS[relKey].slice(), i0 = E.sha32(hashKey + "|CP|talk") % pr.length;
     res.talk.push(pr[i0]);
     res.talk.push(pr[(i0 + 1 + E.sha32(hashKey + "|CP|talk2") % (pr.length - 1)) % pr.length]);
@@ -240,7 +241,7 @@
     };
     EL_ORDER.forEach(function(x) {
       EL_ORDER.forEach(function(y) {
-        push("나는 ‘" + EL_KO[x] + "’, 상대는 ‘" + EL_KO[y] + "’ 쪽의 중심 글자예요.");
+        push("나는 ‘" + EL_KO[x] + "’, 상대는 ‘" + EL_KO[y] + "’ 쪽의 태어난 날 글자예요.");
       });
     });
     Object.keys(ELREL).forEach(function(k) {
@@ -316,7 +317,7 @@
     var rows = EL_ORDER.map(function(e) {
       return '<tr><th scope="row">' + EL_KO[e] + "</th><td>" + c.a[e] + "</td><td>" + c.b[e] + "</td><td>" + (c.a[e] + c.b[e]) + "</td></tr>";
     }).join("");
-    return '<p class="dr-t kc-p kc-note">' + esc(HIDE_NOTE + (c.withHour ? "" : " 시 기둥은 뺐어요.")) + '</p><div class="kc-tw"><table class="kc-t"><thead><tr><th></th><th scope="col">나</th><th scope="col">상대</th><th scope="col">합</th></tr></thead><tbody>' + rows + "</tbody></table></div>";
+    return '<p class="dr-t kc-p kc-note">' + esc(HIDE_NOTE + (c.withHour ? "" : " 태어난 시 글자는 뺐어요.")) + '</p><div class="kc-tw"><table class="kc-t"><thead><tr><th></th><th scope="col">나</th><th scope="col">상대</th><th scope="col">합</th></tr></thead><tbody>' + rows + "</tbody></table></div>";
   }
   var NOTE_TOP = "두 사람의 사주를 나란히 놓고 읽어 보는 칸이에요. 숫자로 매기거나 어울리는지 가리는 결과가 아니에요. 대화를 여는 참고로 봐 주세요.";
   var NO_DECIDE_ADULT = "결혼·이별·동업·투자·진로 같은 결정의 근거로 쓰지 마세요.";
@@ -338,8 +339,8 @@
   var WORK_BLOCK_MSG = "만 19세 미만이 있으면 ‘일 동료’ 대신 ‘친구’를 골라 주세요.";
   var CONSENT_LABEL = "상대에게 이 칸에서 생일로 사주를 견주어 본다고 알렸고, 상대가 괜찮다고 했어요";
   var CONSENT_NOTE = "상대가 모르거나 원하지 않는다면 넣지 마세요. 이름·연락처·사진과 함께 올리거나 퍼뜨리지 마세요.";
-  var PRIVACY_NOTE = "입력한 생일·태어난 시는 어디에도 보내거나 저장하지 않고, 이 기기 안에서만 계산해요. 쿠키와 주소창에도 남기지 않아요.";
-  var OPEN_SUB = "숫자로 매기지 않아요 · 입력한 생일·태어난 시는 이 기기 안에서만 계산해요";
+  var PRIVACY_NOTE = "입력한 생일·태어난 시는 어디에도 보내거나 저장하지 않고, 이 기기 안에서만 써요. 쿠키와 주소창에도 남기지 않아요.";
+  var OPEN_SUB = "숫자로 매기지 않아요 · 입력한 생일·태어난 시는 이 기기 안에서만 써요";
   var FOOT_LINE = "사주는 참고로 보는 글이에요.";
   function safeHtml() {
     return '<details class="kc-help"><summary>도움이 필요하면</summary><div class="kc-safe" role="note" id="kc-safe"><p class="dr-t kc-p">' + esc(SAFE_BODY) + '</p><ul class="kc-safe-ul">' + SAFE_LIST.map(function(s) {
@@ -350,11 +351,37 @@
     return '<div class="kc-foot"><p class="dr-t kc-foot-t">' + esc(FOOT_LINE) + "</p>" + (relKey === "lover" || relKey === "family" ? safeHtml() : "") + "</div>";
   }
   function settingNote(set) {
-    return "상대의 출생지는 묻지 않고 서울로 두었어요. 지역 보정(" + (SOLAR_KO[set.solarTimeMode] || "기본") + ")과 밤 11시대 처리(" + (set.lateZi === "birth" ? "태어난 날로 두기" : "다음 날로 계산") + ")는 내가 입력한 설정과 같게 맞췄어요.";
+    return "상대의 출생지는 묻지 않고 서울로 두었어요. 태어난 곳 시각 맞춤(" + (SOLAR_KO[set.solarTimeMode] || "기본") + ")과 밤 11시대 처리(" + (set.lateZi === "birth" ? "태어난 날로 두기" : "다음 날로 보기") + ")는 내가 입력한 설정과 같게 맞췄어요.";
+  }
+  // (12/15판 사주팀) 궁합 맨 위 결론 한 줄 — 실장_보고함\궁합결론_틀_20261214.md v2(.ok 인문 88·심리 88). 날 글자 한 쌍의 거울이라 실제 칸 5개뿐.
+  var CG = { bigyeon: "same", geopjae: "same", siksin: "give", sanggwan: "give", pyeonjae: "pull", jeongjae: "pull", pyeongwan: "tense", jeonggwan: "tense", pyeonin: "lean", jeongin: "lean" };
+  var CONCL = {
+    same:  { t: "말이 잘 통하는 사이예요.", good: "설명 없이도 생각이 통해요.", care: "둘 다 마음이 서면 한 박자 쉬어 가면 좋아요." },
+    same_g:{ t: "말이 잘 통하는 사이예요.", good: "설명 없이도 생각이 통해요.", care: "비슷해서 서로 겨루게 될 때가 있어요. 역할을 나눠 맡아 보세요." },
+    lean:  { t: "상대가 나에게 힘이 되어 주는, 정이 깊은 사이예요.", good: "곁에 있으면 기대고 배울 점이 있어요.", care: "서로 고르게 기대면 더 편해져요. 서로 고마움을 말로 전해 보세요." },
+    lean_p:{ t: "상대가 나에게 힘이 되어 주는, 서로 배울 점이 많은 사이예요.", good: "나를 색다른 눈으로 이해해 줘요.", care: "생각이 달라 오해가 생길 수 있어요. 짐작하기보다 한 번 물어보세요." },
+    give:  { t: "내가 상대에게 힘이 되어 주는, 정이 깊은 사이예요.", good: "같이 있으면 말이 많아지고 즐거워요.", care: "말이 빨라지면 마음이 늦게 따라올 수 있어요. 서로 표현하면 정이 더 깊어져요." },
+    pull:  { t: "내 마음이 먼저 가고, 상대는 천천히 다가오는 사이예요.", good: "먼저 다가가고 싶어져요.", care: "상대가 속마음을 늦게 꺼낼 수 있어요. 천천히 기다려 주면 편해져요." },
+    pull_o:{ t: "내가 먼저 마음을 쓰고, 상대는 예의를 지키며 다가오는 사이예요.", good: "내가 먼저 챙기면 일이 잘 굴러가요.", care: "상대가 거리를 두는 건 어려워서일 수 있어요. 편한 말부터 건네 보세요." },
+    tense: { t: "상대 마음이 먼저 오고, 나는 천천히 다가가는 사이예요.", good: "곁에 있으면 나를 다잡게 돼요.", care: "편하게 말하기 어려워 속마음이 늦게 나올 수 있어요. 작은 것부터 말해 보세요." },
+    tense_o:{ t: "상대가 먼저 마음을 쓰고, 나는 예의를 지키며 다가가는 사이예요.", good: "함께 있으면 나를 다잡게 돼요.", care: "짧은 인사부터 건네 보세요." }
+  };
+  function conclKey(gAB, relKey) {
+    var g = CG[gAB], other = relKey !== "lover";
+    if (g === "same") return gAB === "geopjae" ? "same_g" : "same";
+    if (g === "lean") return gAB === "pyeonin" ? "lean_p" : "lean";
+    if (g === "pull") return other ? "pull_o" : "pull";
+    if (g === "tense") return other ? "tense_o" : "tense";
+    return g;
+  }
+  function conclHtml(res, relKey) {
+    var c = CONCL[conclKey(res.gAB, relKey)];
+    if (!c) return "";
+    return '<div class="kc-concl"><p class="kc-concl-t">두 사람은, ' + esc(c.t) + '</p><p class="kc-concl-r"><b>잘 맞는 점</b> ' + esc(c.good) + '</p><p class="kc-concl-r"><b>살펴 둘 점</b> ' + esc(c.care) + "</p></div>";
   }
   function resultHtml(ca, cb, res, relLabel, relKey, young, set, binfo) {
-    var why = "이 칸에서 실제로 본 것: " + res.used.join(" / ") + ". " + res.notUsed + " 두 사람의 중심 글자를 서로 견주는 읽기는 이 사이트가 정한 방식이에요. 기둥 자리(태어난 해·달·날·시)에 뜻을 붙이는 것도 이 사이트가 정한 읽기 틀이에요. " + settingNote(set) + (binfo ? " " + binfo : "") + " 기운 글자 수에서는 합쳐서 전체 글자의 3/8(37.5%) 이상이면 ‘많이 모여요’로 읽어요(여섯 글자씩이면 5개부터). 같은 입력이면 같은 문장이 나와요.";
-    return '<div class="kc-res" tabindex="-1" id="kc-res"><h3 class="kc-ph">두 사람의 사주<em>관계 유형: ' + esc(relLabel) + '</em></h3><h4 class="kc-bh">두 사람의 네 기둥</h4>' + pillarTable(ca, cb) + block("두 중심 글자", res.dayEl) + block("서로가 서로에게 읽히는 모습", res.read) + block("기운 글자 수", res.bal) + countTable(res.counts) + block("두 사람의 아래 글자와 상대 사주 아래 글자의 짝·맞섬", res.rel) + block("이야기 나눠 볼 거리", res.talk) + '<details class="dr-why kc-why"><summary>이렇게 읽은 근거</summary><p class="dr-t">' + esc(why) + "</p></details>" + (relKey === "work" ? "" : '<p class="dr-t kc-p kc-note kc-last">' + esc(COUNSEL) + "</p>") + '<p class="dr-t kc-p kc-note">' + esc(NOTE_TOP + " " + (young ? NO_DECIDE_YOUNG : NO_DECIDE_ADULT) + " " + CAPTURE) + "</p>" + footHtml(relKey) + "</div>";
+    var why = "이 칸에서 실제로 본 것: " + res.used.join(" / ") + ". " + res.notUsed + " 두 사람의 태어난 날 글자를 서로 견주는 읽기는 이 사이트가 정한 방식이에요. 글자 자리(태어난 해·달·날·시)에 뜻을 붙이는 것도 이 사이트가 정한 읽기 틀이에요. " + settingNote(set) + (binfo ? " " + binfo : "") + " 기운 글자 수에서는 합쳐서 전체 글자의 3/8(37.5%) 이상이면 ‘많이 모여요’로 읽어요(여섯 글자씩이면 5개부터). 같은 입력이면 같은 문장이 나와요.";
+    return '<div class="kc-res" tabindex="-1" id="kc-res"><h3 class="kc-ph">두 사람의 사주<em>관계 유형: ' + esc(relLabel) + '</em></h3>' + conclHtml(res, relKey) + '<h4 class="kc-bh">두 사람의 태어난 해·달·날·시 글자</h4>' + pillarTable(ca, cb) + block("두 사람의 태어난 날 글자", res.dayEl) + block("서로가 서로에게 읽히는 모습", res.read) + block("기운 글자 수", res.bal) + countTable(res.counts) + block("두 사람의 아래 글자와 상대 사주 아래 글자의 짝·맞섬", res.rel) + block("이야기 나눠 볼 거리", res.talk) + '<details class="dr-why kc-why"><summary>이렇게 읽은 근거</summary><p class="dr-t">' + esc(why) + "</p></details>" + (relKey === "work" ? "" : '<p class="dr-t kc-p kc-note kc-last">' + esc(COUNSEL) + "</p>") + '<p class="dr-t kc-p kc-note">' + esc(NOTE_TOP + " " + (young ? NO_DECIDE_YOUNG : NO_DECIDE_ADULT) + " " + CAPTURE) + "</p>" + footHtml(relKey) + "</div>";
   }
   var css = document.createElement("style");
   css.textContent = [
@@ -378,6 +405,7 @@
     ".saju-calc-widget .kc-note{color:var(--scw-muted,#5e574d)}",
     ".saju-calc-widget .kc-res{display:flow-root;margin-top:14px;padding:14px;border:1px solid #dccfb6;background:#fbf7ef;border-radius:2px}",
     ".saju-calc-widget .kc-ph{margin:0 0 10px;padding:0;font-size:var(--t-h3,18px);font-weight:700;color:var(--scw-fg,#1e1e1e)}",
+    ".saju-calc-widget .kc-concl{margin:0 0 16px;padding:14px;border:1px solid var(--scw-gold,#c9a96a);border-radius:2px;background:#fbf7ef}.saju-calc-widget .kc-concl-t{margin:0 0 8px;font-size:var(--t-h3,18px);font-weight:700;line-height:1.5}.saju-calc-widget .kc-concl-r{margin:4px 0 0;font-size:var(--t-body,16px);line-height:1.6}.saju-calc-widget .kc-concl-r b{display:inline-block;margin-right:6px;color:var(--scw-gold-text,#8a5a1e);font-size:15px}",
     ".saju-calc-widget .kc-ph em{display:block;margin-top:2px;font-style:normal;font-weight:400;font-size:var(--t-help,15px);color:var(--scw-muted,#5e574d)}",
     ".saju-calc-widget .kc-bh{margin:14px 0 6px;font-size:15px;letter-spacing:.04em;color:var(--scw-gold-text,#8a5a1e)}",
     ".saju-calc-widget .kc-p{margin:0 0 8px}",
@@ -500,7 +528,7 @@
       var relLabel = young && relKey === "lover" ? rt.young : rt.ko;
       var hk = E.inputKey(R.input || {}) + "#" + sd.join("-") + (tu ? "U" : $("kc-h").value + ":" + $("kc-mi").value);
       var res = compare(chA, chB, relKey, hk, young);
-      var binfo = tu ? "" : "상대가 적은 시계 시각 " + XB.input.clockTime + "은 지역 보정(" + (SOLAR_KO[set.solarTimeMode] || "기본") + ", " + (XB.time.solarCorrection ? XB.time.solarCorrection.appliedMinutes : 0) + "분)을 거친 " + XB.time.effectiveLocal.slice(-5) + "로 계산했어요.";
+      var binfo = tu ? "" : "상대가 적은 시계 시각 " + XB.input.clockTime + "은 태어난 곳 시각 맞춤(" + (SOLAR_KO[set.solarTimeMode] || "기본") + ", " + (XB.time.solarCorrection ? XB.time.solarCorrection.appliedMinutes : 0) + "분)을 거친 " + XB.time.effectiveLocal.slice(-5) + "로 봤어요.";
       out.innerHTML = resultHtml(chA, chB, res, relLabel, relKey, young, set, binfo);
       var r = out.querySelector("#kc-res");
       if (r && r.focus) r.focus({ preventScroll: true });
@@ -526,6 +554,6 @@
     return oh.apply(this, arguments);
   };
   KD.__compat = true;
-  var STATIC = [END_HE, END_CHONG, READ_NOTE, NOTE_TOP, NO_DECIDE_ADULT, NO_DECIDE_YOUNG, CAPTURE, COUNSEL, SAFE_HEAD, SAFE_BODY, SAFE_SRC, LOVER_BLOCK_MSG, WORK_BLOCK_MSG, CONSENT_LABEL, CONSENT_NOTE, PRIVACY_NOTE, OPEN_SUB, HIDE_NOTE];
+  var STATIC = [END_HE, CONCL.same.t, CONCL.same_g.care, CONCL.lean.t, CONCL.lean_p.t, CONCL.give.t, CONCL.pull.t, CONCL.pull_o.t, CONCL.tense.t, CONCL.tense_o.t, END_CHONG, READ_NOTE, NOTE_TOP, NO_DECIDE_ADULT, NO_DECIDE_YOUNG, CAPTURE, COUNSEL, SAFE_HEAD, SAFE_BODY, SAFE_SRC, LOVER_BLOCK_MSG, WORK_BLOCK_MSG, CONSENT_LABEL, CONSENT_NOTE, PRIVACY_NOTE, OPEN_SUB, HIDE_NOTE];
   window.KSajuCompat = { compare, dayBranchRels, allSentences, staticTexts: STATIC, version: "2단계 v3" };
 })();
