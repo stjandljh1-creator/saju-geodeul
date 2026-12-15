@@ -61,6 +61,13 @@
   .when { border-radius:14px; padding:14px 16px; margin:0 0 10px; }
   .when b { display:block; font-size:16px; margin-bottom:2px; }
   .when.good { background:var(--good-soft); border-left:5px solid var(--good); }
+  .gx-chips { display:grid; gap:8px; margin:6px 0 12px; text-align:center; } .gx-chips small { display:block; font-size:15px; color:var(--muted,#6b6357); }
+  .gx-chips b { display:block; margin:6px 0 0; padding:8px 0; border-radius:10px; color:#fff; font-size:16px; }
+  .gx-e0 { background:#71ab4d !important; } .gx-e1 { background:#98483c !important; } .gx-e2 { background:#c08e43 !important; } .gx-e3 { background:#5e589f !important; } .gx-e4 { background:#599fd8 !important; }
+  .gx-t { font-weight:700; margin:8px 0 4px; } .gx-cnt { list-style:none; margin:0 0 8px; padding:0; } .gx-cnt li { display:grid; grid-template-columns:4em 1fr auto; align-items:center; gap:8px; padding:4px 0; font-size:16px; }
+  .gx-sq i { display:inline-block; width:22px; height:22px; border-radius:5px; margin-right:3px; vertical-align:middle; } .gx-no { color:var(--muted,#6b6357); font-size:15px; } .gx-cnt em { font-style:normal; font-size:15px; color:var(--muted,#6b6357); }
+  .gx-months { display:grid; grid-template-columns:repeat(11,1fr); gap:3px; margin:10px 0 6px; } .gx-months span { border:1px solid var(--line,#d9cdb6); border-radius:8px; min-height:52px; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; font-size:15px; padding:2px 0; }
+  .gx-months span.g { background:var(--good-soft); border:2px solid var(--good); } .gx-months span.c { border:2px solid var(--care); } .gx-months b { font-weight:600; } .gx-key { font-size:15px; color:var(--muted,#6b6357); margin:4px 0; }
   .when.good b { color:var(--good); }
   .when.care { background:var(--care-soft); border-left:5px solid var(--care); }
   .when.care b { color:var(--care); }
@@ -216,7 +223,17 @@ footer a{color:#6B6358;text-underline-offset:3px}
     h += '<p class="who">' + esc(who) + "의 사주를 봐 드릴게요.</p>";
     h += '<div class="head">' + esc(out.head) + "</div>";
     h += '<div class="sec"><h2>당신은 이런 사람</h2>' + out.paras.map(function (x) { return "<p>" + esc(x) + "</p>"; }).join("") + "</div>";
+    (function () { var E = ["나무","불","흙","쇠","물"], cnt = [0,0,0,0,0], ch = out.chips || [];
+      ch.forEach(function (c) { cnt[c[0]]++; cnt[c[1]]++; });
+      var mx = Math.max.apply(null, cnt), lab = ["태어난 해","태어난 달","태어난 날","태어난 시"];
+      h += '<div class="sec"><h2>타고난 기운</h2><div class="gx-chips" style="grid-template-columns:repeat(' + ch.length + ',1fr)">';
+      ch.forEach(function (c, i) { h += '<div><small>' + lab[i] + '</small><b class="gx-e' + c[0] + '">' + E[c[0]] + '</b><b class="gx-e' + c[1] + '">' + E[c[1]] + "</b></div>"; });
+      h += '</div><p class="gx-t">' + (ch.length > 3 ? "여덟" : "여섯") + " 글자 중 개수</p><ul class=\"gx-cnt\">";
+      cnt.forEach(function (n, e) { h += "<li><span>" + E[e] + " " + n + "</span>" + (n ? '<span class="gx-sq">' + new Array(n + 1).join('<i class="gx-e' + e + '"></i>') + "</span>" : '<span class="gx-no">이번엔 안 보여요</span>') + "<em>" + (n === mx && n > 0 ? "두드러진 기운" : "") + "</em></li>"; });
+      var big = cnt.map(function (n, e) { return n === mx ? E[e] : null; }).filter(Boolean), zero = cnt.map(function (n, e) { return n ? null : E[e]; }).filter(Boolean);
+      h += "</ul><p>" + esc(big.join("·") + " 기운이 두드러져요." + (zero.length ? " " + zero.join("·") + ((zero[zero.length - 1].charCodeAt(zero[zero.length - 1].length - 1) - 44032) % 28 ? "은" : "는") + " 이번 글자엔 안 보여요. 적다고 나쁜 건 아니에요." : "") + (ch.length < 4 ? " 태어난 시간을 넣으면 두 글자가 더 붙어요." : "")) + "</p></div>"; })();
     h += '<div class="sec"><h2>' + out.year + "년 흐름</h2><p>" + esc(out.yearLine) + "</p>";
+    if (out.marks) { h += '<div class="gx-months">' + out.marks.map(function (x) { return '<span class="' + (x.k === "g" ? "g" : x.k === "c" ? "c" : "") + '">' + (x.k === "g" ? "○" : x.k === "c" ? "△" : "") + "<b>" + x.m + "</b></span>"; }).join("") + '</div><p class="gx-key">○ 좋은 때 · △ 천천히 갈 때 · 빈칸 = 보통</p><p class="gx-key">정해진 일이 아니에요. 달은 절기로 나눠 그 달 초에 시작하고, 1월은 앞 해 흐름 끝이라 뺐어요. 참고로 보는 흐름이에요.</p>'; }
     out.good.forEach(function (g) { h += '<div class="when good"><b>좋은 때 · ' + esc(g.when) + "</b>" + esc(g.txt) + "</div>"; });
     out.bad.forEach(function (g) { h += '<div class="when care"><b>조심할 때 · ' + esc(g.when) + "</b>" + esc(g.txt) + "</div>"; });
     h += "</div>";

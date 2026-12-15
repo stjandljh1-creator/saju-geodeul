@@ -131,12 +131,20 @@
   }
   // 풀이서 그림(우리 겉모습)
   function saveImg(n) {
-    if (GIL) { drawSheet(n, null); return; }
-    var bg = new Image();
-    bg.onload = function () { drawSheet(n, bg); };
-    bg.onerror = function () { drawSheet(n, null); };
-    bg.src = "img/name_paper.jpg";
+    // 우리 도장(형님 12/13 12:45 고름: 거들 뿐 A·사주길마중 A) — 먼저 불러온 뒤 그림(못 불러오면 도장 없이)
+    var sl = new Image();
+    sl.onload = function () { SEAL = sl; go(); };
+    sl.onerror = function () { SEAL = null; go(); };
+    sl.src = GIL ? "img/seal_gilmajung_A.png" : "img/seal_geodeul_A.png";
+    function go() {
+      if (GIL) { drawSheet(n, null); return; }
+      var bg = new Image();
+      bg.onload = function () { drawSheet(n, bg); };
+      bg.onerror = function () { drawSheet(n, null); };
+      bg.src = "img/name_paper.jpg";
+    }
   }
+  var SEAL = null;
   // 풀이서 한 장(우리 겉모습: 한지 바탕·먼 산·붉은 해 — 바탕은 디자인팀 그림, 글자는 여기서)
   function drawSheet(n, bg, tight) {
     var T = tight ? 1 : 0;   // 글이 길면 칸 사이만 줄여 바닥 두 줄은 늘 같은 자리
@@ -204,6 +212,7 @@
     txt("전통 풀이를 쉬운 말로 옮긴 참고용이에요. 이름은 가족이 정해요.", L0, fy, 22, mute, SANS);
     txt(d.getFullYear() + "년 " + (d.getMonth() + 1) + "월 " + d.getDate() + "일 풀어 드림", L0, fy + 42, 24, mute, SANS);
     txt(GIL ? "사주길마중" : "사주는 거들 뿐", L0, fy + 84, 34, ink, SERIF, true);
+    if (SEAL) { x.save(); x.globalAlpha = 0.92; x.drawImage(SEAL, R - 104, fy - 10, 104, 104); x.restore(); }   // 도장 = 오른쪽 아래 비운 자리(바닥 세 줄 옆, 능선 위)
     var a = document.createElement("a"); a.download = "이름풀이서_" + n.full + ".png"; a.href = cv.toDataURL("image/png"); document.body.appendChild(a); a.click(); a.remove();
   }
   function render() {
