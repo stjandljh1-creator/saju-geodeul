@@ -1,0 +1,38 @@
+/* (12/15 사주팀) 질문 먼저 — 디자인 시안 틀.css를 거들 뿐 색(geo)으로 옮김, 이름 앞에 qf- */
+.qf-pick{--line:#DCCFB6;--acc:#9A7631;--card:#fff;--fg:#1E1E1E}
+.qf-pick legend small{font-weight:400;font-size:14px;color:#5E574D}
+.qf-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;word-break:keep-all}
+.qf-btns button{font:700 17px "Noto Sans KR",sans-serif;padding:15px 8px;border-radius:10px;border:1.5px solid #DCCFB6;background:#fff;color:#1E1E1E;cursor:pointer}
+.qf-btns button:first-child,.qf-btns button:last-child{grid-column:span 2}
+.qf-btns button[aria-pressed="true"]{border-color:#9A7631;box-shadow:inset 0 0 0 1.5px #9A7631;background:#F6EEDC}
+.qf-btns.sm{gap:8px}.qf-btns.sm button{font-size:15px;padding:11px 6px}
+.qf-btns.sm button.now{opacity:.55;border-style:dashed;cursor:default}
+#qf-box{word-break:keep-all;color:#1E1E1E}
+.qf-chip{display:inline-block;background:#E9DCC0;border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px;margin-bottom:12px}
+.qf-ans{background:#fff;border:1.5px solid #9A7631;border-radius:12px;padding:16px 16px 14px}
+.qf-lbl{font-size:14px;font-weight:700;color:#7A5C22;margin:0}
+.qf-ans h2{font-family:"Noto Serif KR",serif;font-size:23px;line-height:1.42;margin:6px 0 14px}
+.qf-bar{display:grid;grid-template-columns:repeat(12,1fr);gap:3px}
+.qf-m i{display:block;height:22px;border-radius:4px;background:#DCCFB6;opacity:.55}
+.qf-m.g i{background:#2F6B4F;opacity:1}.qf-m.c i{background:#B23A28;opacity:.85}
+.qf-m span{display:block;text-align:center;font-size:13px;color:#5E574D;margin-top:3px}
+.qf-m.g span{color:#2F6B4F;font-weight:700}.qf-m.c span{color:#B23A28;font-weight:700}
+.qf-key{font-size:13px;color:#5E574D;margin-top:6px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.qf-key b{display:inline-block;width:12px;height:12px;border-radius:3px}.qf-key .kg{background:#2F6B4F}.qf-key .kc{background:#B23A28;margin-left:6px}
+.qf-key em{font-style:normal;margin-left:auto}
+.qf-legal{font-size:14px;line-height:1.6;color:#5E574D;border-left:3px solid #DCCFB6;padding:4px 0 4px 10px;margin:10px 0 0}
+.qf-sec{margin-top:18px}.qf-sec h3,.qf-again h3{font-size:15px;color:#7A5C22;margin:0 0 6px}
+.qf-why{list-style:none;padding:0;margin:0}.qf-why li{font-size:17px;line-height:1.6;color:#3B3B3B;padding-left:14px;position:relative;margin-bottom:4px}
+.qf-why li:before{content:"";position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#9A7631}
+.qf-wl{display:flex;gap:10px;align-items:flex-start;margin-bottom:8px}.qf-wl ul{list-style:none;padding:0;margin:0}.qf-wl li{font-size:17px;line-height:1.55;color:#3B3B3B}
+.qf-wl b,.qf-common b{flex:none;font-size:13px;padding:3px 9px;border-radius:999px;min-width:86px;text-align:center;margin-top:3px}
+.qf-sec .tg{background:#CFE3D6;color:#1F5039}.qf-sec .tc{background:#F0D6CF;color:#8E2A1C}
+.qf-common{display:flex;gap:10px;align-items:center;margin-top:4px;padding-top:10px;border-top:1px dashed #DCCFB6}.qf-common span{font-size:16px;color:#3B3B3B}.qf-common em{font-style:normal;font-size:14px;color:#5E574D;margin-left:6px}
+.qf-try{list-style:none;padding:0;margin:0}.qf-try li{display:flex;gap:10px;font-size:17px;line-height:1.55;color:#3B3B3B;margin-bottom:8px}
+.qf-try li b{flex:none;width:24px;height:24px;border-radius:50%;background:#1E1E1E;color:#FBF7EF;font-size:14px;display:grid;place-items:center;margin-top:2px}
+.qf-note{font-size:15px;color:#5E574D;margin-top:4px}
+.qf-again{margin-top:20px}
+.qf-more{margin-top:18px;border:1.5px solid #DCCFB6;border-radius:10px;padding:14px 16px}
+.qf-more>summary{font-size:16px;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;min-height:24px}
+.qf-more>summary::-webkit-details-marker{display:none}.qf-more>summary:after{content:"＋";color:#9A7631}.qf-more[open]>summary:after{content:"－"}
+#result,#qf-box,.qf-more{scroll-margin-top:140px}

@@ -1,3 +1,4 @@
+// (12/15 사주팀) 질문 먼저 미리 보기 — 운세1221 reading.js 6a261fe459b8에 raw 칸만 더함(화면 글자 손 0)
 /* 사주는 거들 뿐 — 결과 문장 만들기 (화면에 사주 글자·용어는 내보내지 않음) */
 (function (root) {
   "use strict";
@@ -364,7 +365,14 @@
     if (P.time) paras.splice(paras.length - 1, 0, HOUR_PARA[SEASON[BRANCHES.indexOf(P.time.charAt(1))]]);
 
     var ANI = ["쥐", "소", "호랑이", "토끼", "용", "뱀", "말", "양", "원숭이", "닭", "개", "돼지"];
+    var RAW = { dEl: dEl, gS: gS, gB: gB, strength: r.strength && r.strength.verdict, moneyKey: moneyKey, db: db, mb: mb, yb: yb, ybi: ybi,
+      yClashMonth: clash(mb, ybi), yHeMonth: (SIX_HE[mb] === ybi || (mb !== ybi && sanHeGroup(mb) === sanHeGroup(ybi))), ySameMonth: mb === ybi,
+      yClashDay: clash(ybi, db), yHeDay: SIX_HE[db] === ybi, yClashYear: clash(ybi, yb),
+      goodM: good.map(function (x) { return { m: x.mo.start.m, when: span(x.mo.start, x.mo.end), god: godOf(x.mo.b), kind: x.kind }; }),
+      badM: bad.map(function (x) { return { m: x.mo.start.m, when: span(x.mo.start, x.mo.end), god: godOf(x.mo.b), kind: x.kind }; }),
+      allM: months.map(function (mo) { return { m: mo.start.m, when: span(mo.start, mo.end), god: godOf(mo.b), clash: clash(mo.b, db) || clash(mo.b, mb) || clash(mo.b, yb) }; }) };
     return {
+      raw: RAW,
       year: Y,
       animal: ANI[yb],
       head: "한마디로, " + HEAD[ds][(SEASON[mb] + yb) % HEAD[ds].length],

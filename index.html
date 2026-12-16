@@ -14,6 +14,7 @@
 <link rel="canonical" href="https://stjandljh1-creator.github.io/saju-geodeul/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="qfirst.css">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -154,6 +155,7 @@ footer a{color:#6B6358;text-underline-offset:3px}
       <label class="check"><input type="checkbox" id="tu" checked> 몰라요</label>
       <p class="hint">몰라도 볼 수 있어요. 알면 한 문단이 더 붙어요.</p>
     </fieldset>
+    <fieldset class="qf-pick" id="qf-pick"></fieldset>
     <button class="go" type="submit">내 사주 보기</button>
     <p class="err" id="err" role="alert"></p>
     <p class="safe">넣은 생일은 이 화면 안에서만 쓰이고, 어디에도 보내거나 저장하지 않아요.</p>
@@ -172,6 +174,8 @@ footer a{color:#6B6358;text-underline-offset:3px}
 <script src="core.js"></script>
 <script src="reading.js"></script>
 <script src="savecard.js"></script>
+<script src="js/ask_v1.js"></script>
+<script src="js/qfirst_v1.js"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -192,6 +196,7 @@ footer a{color:#6B6358;text-underline-offset:3px}
   document.querySelectorAll("input[name=cal]").forEach(function (r) {
     r.addEventListener("change", function () { $("leapWrap").hidden = cal() !== "lunar"; if (cal() !== "lunar") $("leap").checked = false; });
   });
+  if (window.GeodeulQF) window.GeodeulQF.picker(document.getElementById("qf-pick"));
   t.addEventListener("input", function () { if (t.value) tu.checked = false; });
   tu.addEventListener("change", function () { if (tu.checked) t.value = ""; });
 
@@ -210,10 +215,11 @@ footer a{color:#6B6358;text-underline-offset:3px}
     if (!unknown) { var p = t.value.split(":"); hh = +p[0]; mm = +p[1]; }
     var out;
     try {
-      out = window.GeodeulReading.build(window.GeodeulCore, window.Solar, {
+      var inp = {
         year: Y, month: M, day: D, calendar: cal(), isLeapMonth: $("leap").checked,
         timeUnknown: unknown, hour: hh, minute: mm, city: "seoul"
-      });
+      };
+      out = window.GeodeulReading.build(window.GeodeulCore, window.Solar, inp);
     } catch (err) {
       $("err").textContent = "이 날짜로는 볼 수 없어요. 음력이면 그 달에 그날이 있는지, 윤달인지 한 번 더 봐 주세요.";
       return;
@@ -245,7 +251,10 @@ footer a{color:#6B6358;text-underline-offset:3px}
     h += '<div class="btns"><button type="button" class="btn2 fill" id="savecard" style="grid-column:1/-1">그림으로 저장</button><button type="button" class="btn2 line" id="again">다른 생일 보기</button>';
     h += '<a class="btn2 fill" href="https://blog.naver.com/saju-geodeul">블로그에서 더 보기</a></div></div>';
     var res = $("result");
+    var who0 = h.slice(0, h.indexOf("</p>") + 4);
+    if (window.GeodeulQF && window.GeodeulQF.q) h = who0 + window.GeodeulQF.wrap(h.slice(who0.length), inp);
     res.innerHTML = h; res.hidden = false;
+    if (window.GeodeulQF) window.GeodeulQF.bind(res);
     res.classList.remove("show"); void res.offsetWidth; res.classList.add("show");
     res.scrollIntoView({ behavior: "smooth", block: "start" });
     $("again").addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); y.focus(); });
