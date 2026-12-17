@@ -89,6 +89,7 @@
       for (var j = 0; j < first.length; j++) {
         var B = first[j];
         if (A[1] === B[1]) continue;                        // 같은 소리 되풀이 0
+        if (B[1] === "가") continue;                         // '가'는 끝 글자로 안 씀(김리가·김민가 꼴, 12/17)
         if (input.surname.indexOf(A[1]) >= 0 || input.surname.indexOf(B[1]) >= 0) continue;   // 성과 같은 소리 0(현담현 꼴)
         if (!strokesOk(D, surW, A[2], B[2])) continue;      // 2 흉한 수 빼기
         var full = input.surname + A[1] + B[1];
