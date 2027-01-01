@@ -381,12 +381,12 @@
     var who = whoText();
     var recHtml;
     if (sug.length) {
-      recHtml = '<div class="rec"><p class="rt">이번 달 참고해 볼 날</p>' + sug.map(function(r) {
+      recHtml = '<div class="rec"><p class="rt">' + (cur ? "이번 달" : st.m + "월") + ' 참고해 볼 날</p>' + sug.map(function(r) {
         var we = r.wd === 0 || r.wd === 6;
         return '<div class="ri"><b>' + st.m + "월 " + r.d + "일(" + WK.charAt(r.wd) + ')</b><span class="tag">' + (we ? "주말" : "평일") + "</span><small>손 없는 날 · " + who + (st.t === 1 ? "와 모두" : "와") + " 부딪치지 않음</small></div>";
       }).join("") + '<p class="rn">예로부터 이렇게 본 날이에요. 고르는 건 일정에 맞게 직접 정하세요.</p></div>';
     } else {
-      recHtml = '<div class="none">이번 달에는 ◎ 표시가 붙은 날이 없어요. ○ 날짜를 참고하거나 다른 달도 살펴보세요. 날짜는 일정에 맞게 직접 정하시면 돼요.</div>';
+      recHtml = '<div class="none">' + (cur && suggest(days, 1).length ? "이번 달 남은 날에는 ◎ 표시가 붙은 날이 없어요. 다음 달을 눌러 살펴보세요." : (cur ? "이번 달" : st.m + "월") + "에는 ◎ 표시가 붙은 날이 없어요. ○ 날짜를 참고하거나 다른 달도 살펴보세요.") + " 날짜는 일정에 맞게 직접 정하시면 돼요.</div>";
     }
     var lg = '<div class="lg"><div><span>◎</span>' + (st.t === 1 ? "손 없는 날이면서 두 사람 생일 글자와 모두 부딪치지 않는 날" : "손 없는 날이면서 내 생일 글자와 부딪치지 않는 날") + "</div><div><span>○</span>" + (st.t === 1 ? "손 없는 날이지만 한 사람이라도 생일 글자와 부딪치는 날" : "손 없는 날이지만 내 생일 글자와 부딪치는 날") + "</div><div><span>·</span>표시 없음 = 손 있는 날(평소처럼 지내는 날이에요)</div><div><span>·</span>작은 숫자는 음력 날짜, '음10.1'은 음력 10월 1일</div></div>";
     var lead = days[0].wd, cells = "";
